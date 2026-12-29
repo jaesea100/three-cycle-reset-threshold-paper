@@ -2,6 +2,8 @@
 
 Jackson Collins and Mohan Hendrick
 
+[Zenodo preprint and verification archives · DOI 10.5281/zenodo.25768659](https://doi.org/10.5281/zenodo.25768659)
+
 [Manuscript (PDF)](paper/Manuscript.pdf) · [LaTeX](paper/manuscript.tex) · [Statement audit](STATEMENT_AUDIT.md) · [Citation](CITATION.cff)
 
 A reset word sends every state to the same state. For synchronizing binary automata on \(n\ge6\) states with a letter having a unique cycle of length three, the largest minimum reset length is \(5n-13\). For a fixed such letter, equality is possible precisely when its maximum distance to the cycle is \(n-3\).
@@ -56,4 +58,4 @@ The distributed PDF was built with Tectonic 0.17.0. A separate two-pass pdfLaTeX
 
 The logs identify the verification input commit. The final prose audit corrected two word-length statements and extended the pair test to its lower endpoint. These edits changed the manuscript and its compiled copies only. The committed Lean sources, Python scripts and certificate data are byte-identical to the logged inputs. The verification scripts use a fresh temporary build, so run them from a writable checkout with sufficient temporary disk space. Use the manifest to verify the tracked release files with `sha256sum -c SHA256SUMS`, or `shasum -a 256 -c SHA256SUMS` on macOS.
 
-[MIT](LICENSE) covers the code and data. The manuscript is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite the authors and title using [CITATION.cff](CITATION.cff). Add the release DOI to the citation metadata after it is assigned.
+[MIT](LICENSE) covers the code and data. The manuscript is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite the authors and title using [CITATION.cff](CITATION.cff).
