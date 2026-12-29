@@ -1,0 +1,16 @@
+Git commit: 5832cd1953b178edcb26fa79125967106b2a1475
+Collected UTC: 2026-12-29T20:16:24.244045+00:00
+Source: research/Statements.lean via research/verify_paper.py
+'ThreeCycle.Cycle.levelBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.extremal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.eitherLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeSpec.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.fullTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.indirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cluster.familyLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.sinkUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.sharpPadding' depends on axioms: [propext, Classical.choice, Quot.sound]

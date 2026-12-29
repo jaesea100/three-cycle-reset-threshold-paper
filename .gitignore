@@ -1,0 +1,13 @@
+.lean_out/
+.lake/
+*.olean
+*.ilean
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.log
+!logs/*.log
+*.synctex.gz
+*.xdv
+.DS_Store

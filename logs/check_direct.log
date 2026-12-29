@@ -1,0 +1,18 @@
+Started UTC: 2026-12-29T20:02:42.254402+00:00
+Git commit: 5832cd1953b178edcb26fa79125967106b2a1475
+Python: 3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]
+Command: /opt/homebrew/opt/python@3.14/bin/python3.14 research/check_direct.py
+Seven exceptional tables checked.
+3 4
+4 8
+5 12
+6 12
+7 18
+8 24
+9 24
+10 32
+11 40
+Five equal-block trees checked.
+174 direct trees, 5 equal-block trees, 179 trees, 678 leaves.
+Finished UTC: 2026-12-29T20:02:42.282464+00:00
+Exit status: 0

@@ -1,0 +1,412 @@
+Started UTC: 2026-12-29T20:02:42.449187+00:00
+Git commit: 5832cd1953b178edcb26fa79125967106b2a1475
+Python: 3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]
+Command: /opt/homebrew/opt/python@3.14/bin/python3.14 research/verify_paper.py --statements /tmp/public-statements.txt
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Checking Double
+'DoubleJump.reflection' depends on axioms: [propext, Quot.sound]
+'DoubleJump.translation' depends on axioms: [propext, Quot.sound]
+Checking BinaryCore
+Checking Rank
+Checking Collision
+'Binary.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rotation
+'Binary.shortUpper' depends on axioms: [propext, Quot.sound]
+'Binary.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Trim
+'Binary.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cluster
+'Cluster.familyLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cluster.exactFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ClusterAudit
+'Audit.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Threshold
+'Binary.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Single
+'Single.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Single.cycle' depends on axioms: [propext, Quot.sound]
+'Single.cycleZero' depends on axioms: [propext, Quot.sound]
+Checking Reflect
+'Single.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Single.reflectionZero' depends on axioms: [propext, Quot.sound]
+Checking SingleAudit
+'Single.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Direct
+'Binary.directBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Top
+'Binary.topRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Adjacent
+'Adjacent.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Adjacent201
+'Adjacent201.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.adjacent201' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Barrier
+'Binary.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DoubleSupport
+'DoubleSupport.spanZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSupport.pairEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSupport.double201Support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSupport.double210Support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSupport.double210Ub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Spaced
+'Spaced.resetWord' depends on axioms: [propext, Quot.sound]
+'Spaced.rowVanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.bottomVanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.soloBottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.arith_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.arith_boundary_mod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.phase_eq_of_same_class' depends on axioms: [propext, Quot.sound]
+'Spaced.triple_group_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.step_group_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.step_group_from_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.chain_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.mid_A_solo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.boundary_excludes_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.spaced_discharge_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.mid_forces_e1_R0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spaced.mid_excludes_e2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.spaced' depends on axioms: [propext, Quot.sound]
+Checking Blocks
+'Binary.indirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Defect
+'Binary.uniqueDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Indirect
+'Indirect.timing_gt_t_mod0' depends on axioms: [propext, Quot.sound]
+'Indirect.timing_gt_t_mod1' depends on axioms: [propext, Quot.sound]
+'Indirect.last_two_ge_four' depends on axioms: [propext, Quot.sound]
+'Indirect.balance_peak_deadline' depends on axioms: [propext, Quot.sound]
+'Indirect.balance_excess_lt_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Indirect.balance_final_contradiction' depends on axioms: [propext, Quot.sound]
+'Indirect.BlockModel.toPeak' depends on axioms: [propext, Quot.sound]
+'Indirect.BlockModel.toSole' depends on axioms: [propext, Quot.sound]
+'Indirect.BlockModel.toLaw' depends on axioms: [propext, Quot.sound]
+'Indirect.BlockModel.toCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Indirect.BlockModel.gate_matches_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Indirect.BlockModel.exceptLast_from_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Indirect.exists_block_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Indirect.balance_three_words_budget' depends on axioms: [propext, Quot.sound]
+'Indirect.balance_word_resets' depends on axioms: [propext, Quot.sound]
+'Indirect.perm3_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Indirect.phase_eval_avoid_defect' depends on axioms: [propext, Quot.sound]
+'Indirect.phase_eval_law_avoid_defect' depends on axioms: [propext, Quot.sound]
+'Indirect.evalPhase_perm3' depends on axioms: [propext, Quot.sound]
+'Indirect.evalPhase_id' depends on axioms: [propext, Quot.sound]
+'Indirect.sync_hits_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Third
+'Adjacent.twoFifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Half
+'Adjacent.halfPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HighJ
+'Adjacent.pairMerge' depends on axioms: [propext, Quot.sound]
+'Adjacent.smallStep' depends on axioms: [propext, Quot.sound]
+'Adjacent.smallFive' depends on axioms: [propext, Quot.sound]
+'Adjacent.sixFiveClose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TopCut
+Checking Cuts
+'Adjacent.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.gapThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HighJOpen
+'Adjacent.pairLand' depends on axioms: [propext, Quot.sound]
+'Adjacent.pairLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.pairTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.pairMerge2' depends on axioms: [propext, Quot.sound]
+'Adjacent.pairSecondLand' depends on axioms: [propext, Quot.sound]
+'Adjacent.highJ_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.highJ_pair_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge
+'Binary.bottomThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.bottomTwoFifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.bottomHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.bottomHalfPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Assembly
+'Binary.upper_to_atMost' depends on axioms: [propext, Quot.sound]
+'Binary.adjacent_dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.universal_5n_minus_13_of_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.sharp_threshold_of_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.direct_dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.direct_201_double_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.direct_210_double_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.sharp_threshold_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.direct_single_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.direct_201_dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.direct_210_dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Consecutive
+'Binary.threeType' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gaps
+'Binary.DirectCase.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.DirectCase.phaseTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OneTail
+'Binary.singleUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoTail
+'Binary.DirectCase.threeTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CloseTail
+'Binary.toModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Neighbors
+'Binary.neighborsUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CloseSmall
+'Binary.closeReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.closeUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Remaining
+'Binary.directResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fixed
+'Binary.fixedBelow' depends on axioms: [propext, Quot.sound]
+Checking LowImage
+'Binary.mustHitTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FirstOne
+'Binary.oneDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Groups
+Checking Exclude
+'Groups.Setup.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DirectFinal
+'Binary.directHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.directOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.sharp_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rising
+'Binary.risingUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.sharpRising' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniformPath
+'Binary.uniformJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Frontier
+'Binary.indirectShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.indirectOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.directFrontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.indirectResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.sharp_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Unequal
+'Binary.Two.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.Two.reflectA' depends on axioms: [propext, Quot.sound]
+'Binary.Two.reflectB' depends on axioms: [propext, Quot.sound]
+Checking TwoIntervals
+'Binary.twoFromOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.twoUnequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EqualShape
+'Binary.EqBlock.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EqualWords
+'Binary.EqBlock.case102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.EqBlock.case210' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EqualLast
+'Binary.EqBlock.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SmallCheck
+'Binary.Small.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Small3
+'Binary.Small.ok3' does not depend on any axioms
+Checking Small4
+'Binary.Small.ok4' does not depend on any axioms
+Checking Small5
+'Binary.Small.ok5' does not depend on any axioms
+Checking Small6
+'Binary.Small.ok6' does not depend on any axioms
+Checking Small7
+'Binary.Small.ok7' does not depend on any axioms
+Checking Small8
+'Binary.Small.ok8' does not depend on any axioms
+Checking Small9
+'Binary.Small.ok9' does not depend on any axioms
+Checking Small10
+'Binary.Small.ok10' does not depend on any axioms
+Checking Small11
+'Binary.Small.ok11' does not depend on any axioms
+Checking SmallDirect
+'Binary.smallDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.sharp_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EqualSmall
+Checking EqualCert
+Checking SecondPeak
+'Binary.EqBlock.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.secondPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.sharp_after_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridWalk
+Checking GridShape
+'Binary.Walk.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridLow
+'Binary.Walk.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridHigh
+'Binary.Walk.shortGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridExtra
+'Binary.Walk.Shape.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridTwo
+'Binary.Walk.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridFive
+'Binary.Walk.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniformDone
+'Binary.Walk.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.otherJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.sharp_after_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sequence
+'Binary.Seq.Model.lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqPhase
+'Binary.Seq.Model.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqTrack
+'Binary.Seq.Model.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqTranslation
+'Binary.Seq.Model.avoidThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqMiddle
+'Binary.Seq.Model.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqPeaks
+'Binary.Seq.Model.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqTiming
+'Binary.Seq.Model.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqLong
+'Binary.Seq.Model.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqBound
+'Binary.Seq.Model.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.indirectSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqLag
+'Binary.Seq.Model.endLag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqShorten
+'Binary.Seq.Model.shortTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqFour
+'Binary.Seq.Model.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqCross
+'Binary.Seq.Model.manyStates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqBudget
+'Binary.Seq.Model.serve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.Seq.Model.capLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqTall
+'Binary.Seq.Model.tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqEnd
+'Binary.Seq.Model.finalJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.Seq.Model.finishIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.Seq.Model.fullTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeqConflict
+'Binary.Seq.Model.waste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.Seq.Model.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IndirectDone
+'Binary.indirectDone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.sharp_of_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IteratedSandwich
+'Adjacent.lowFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.fiveForced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.apartIter' depends on axioms: [propext, Quot.sound]
+'Adjacent.sandwichIter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.sandwich2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.top_fixed_mod1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.iter_ge_mod1' depends on axioms: [propext, Quot.sound]
+Checking LastJump
+'Adjacent.LastJump.goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Unrestricted
+'Binary.highAdjacentDone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.sharpUnrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary.sharpUnrestricted (n : Nat) (hn : 6 ≤ n) :
+  (∀ (k : Nat), Binary.Universal n k → 5 * n - 13 ≤ k) ∧ Binary.Universal n (5 * n - 13)
+Binary.expandedThreshold (n k : Nat) (hn : 6 ≤ n) :
+  (∀ (b : Nat → Nat),
+      (∀ (x : Nat), x < n → b x < n) →
+        (∃ w t, ∀ (x : Nat), x < n → Binary.eval b w x = t) →
+          ∃ w, w.length ≤ k ∧ ∃ t, ∀ (x : Nat), x < n → Binary.eval b w x = t) ↔
+    5 * n - 13 ≤ k
+'Binary.expandedThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.exactMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TreeCore
+Checking TreeRank
+Checking Branching
+'ThreeCycle.Cycle.levelBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.Cycle.branching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LongPath
+'ThreeCycle.Cycle.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transport
+'ThreeCycle.Coordinates.pull_iff' depends on axioms: [propext, Quot.sound]
+'ThreeCycle.Coordinates.push_iff' depends on axioms: [propext, Quot.sound]
+Checking StandardTree
+Checking ThreeCycle
+ThreeCycle.maximum (n : Nat) (hn : 6 ≤ n) :
+  (∀ (a b : Fin n → Fin n),
+      OneCluster a ∨ OneCluster b → (∃ u, Reset a b u) → ∃ w, Reset a b w ∧ List.length w ≤ 5 * n - 13) ∧
+    ∃ a b, OneCluster a ∧ Exact a b (5 * n - 13)
+ThreeCycle.extremal_iff {n : Nat} {a : Letter n} (hn : 6 ≤ n) (C : Cycle a)
+  (reach : ∀ (s : State n), ∃ k, C.On (power a k s)) : (∃ b, Exact a b (5 * n - 13)) ↔ ∃ s, C.FirstHit s (n - 3)
+ThreeCycle.threshold (n k : Nat) (hn : 6 ≤ n) :
+  (∀ (a b : Fin n → Fin n), OneCluster a ∨ OneCluster b → Sync a b → Within a b k) ↔ 5 * n - 13 ≤ k
+'ThreeCycle.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.eitherLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.extremal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CheckThree
+ThreeSpec.sharp (n k : Nat) (hn : 6 ≤ n) :
+  (∀ (a b : Fin n → Fin n), cluster a ∨ cluster b → (∃ u, reset a b u) → ∃ w, reset a b w ∧ w.length ≤ k) ↔
+    5 * n - 13 ≤ k
+'ThreeSpec.cluster_iff' depends on axioms: [propext, Quot.sound]
+'ThreeSpec.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sink
+Checking Paper
+'Paper.sinkUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.fullTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.sharpPadding' depends on axioms: [propext, Classical.choice, Quot.sound]
+base 528 full 633 data 633 base end (some Std) full end (some Paper)
+unsafe entry Double List.sum._at.DoubleJump.cost._spec_1
+unsafe entry BinaryCore List.foldl._at.Binary.eval._spec_1
+unsafe entry Cluster List.countP.go._at.Cluster.A._spec_1
+unsafe entry Cluster List.countP.go._at.Cluster.B._spec_1
+unsafe entry ClusterAudit List.foldl._at.Audit.eval._spec_1
+unsafe entry SmallCheck List.filterTR.loop._at.Binary.Small.box._spec_1
+unsafe entry SmallCheck List.filterTR.loop._at.Binary.Small.restrict._spec_1
+unsafe entry EqualSmall List.filterTR.loop._at.Binary.EqBlock.table._spec_1
+unsafe entry StandardTree ThreeCycle.standardCoordinates._elambda_2
+unsafe entry StandardTree ThreeCycle.standardCycle._elambda_1
+unsafe entry StandardTree List.mapTR.loop._at.ThreeCycle.flipWord._spec_1
+unsafe entry StandardTree ThreeCycle.standardCoordinates._elambda_1
+unsafe entry StandardTree ThreeCycle.standardCoordinates._elambda_3
+unsafe entry CheckThree List.foldl._at.ThreeSpec.eval._spec_1
+unsafe entry Sink List.foldl._at.Sink.run._spec_1
+105 modules beyond Std, 10119 unique declarations, 3411 unsafe or partial entries
+Replaying 6708 safe declarations in a fresh Init + Std environment
+Kernel replay completed for 6708 declarations.
+Checked 105 modules.
+ThreeCycle.Cycle.levelBound {n L : Nat} {a b : ThreeCycle.Letter n} (C : ThreeCycle.Cycle a)
+  (cover : ThreeCycle.Covers C L) (sync : ThreeCycle.Sync a b) : ThreeCycle.Within a b (2 * n + 3 * L - 2)
+ThreeCycle.maximum (n : Nat) (hn : 6 ≤ n) :
+  (∀ (a b : Fin n → Fin n),
+      ThreeCycle.OneCluster a ∨ ThreeCycle.OneCluster b →
+        (∃ u, ThreeCycle.Reset a b u) → ∃ w, ThreeCycle.Reset a b w ∧ List.length w ≤ 5 * n - 13) ∧
+    ∃ a b, ThreeCycle.OneCluster a ∧ ThreeCycle.Exact a b (5 * n - 13)
+ThreeCycle.extremal_iff {n : Nat} {a : ThreeCycle.Letter n} (hn : 6 ≤ n) (C : ThreeCycle.Cycle a)
+  (reach : ∀ (s : ThreeCycle.State n), ∃ k, C.On (ThreeCycle.power a k s)) :
+  (∃ b, ThreeCycle.Exact a b (5 * n - 13)) ↔ ∃ s, C.FirstHit s (n - 3)
+ThreeCycle.threshold (n k : Nat) (hn : 6 ≤ n) :
+  (∀ (a b : Fin n → Fin n),
+      ThreeCycle.OneCluster a ∨ ThreeCycle.OneCluster b → ThreeCycle.Sync a b → ThreeCycle.Within a b k) ↔
+    5 * n - 13 ≤ k
+ThreeCycle.eitherLetter {n : Nat} {a b : ThreeCycle.Letter n} (hn : 6 ≤ n)
+  (one : ThreeCycle.OneCluster a ∨ ThreeCycle.OneCluster b) (sync : ThreeCycle.Sync a b) :
+  ThreeCycle.Within a b (5 * n - 13)
+ThreeSpec.sharp (n k : Nat) (hn : 6 ≤ n) :
+  (∀ (a b : Fin n → Fin n),
+      ThreeSpec.cluster a ∨ ThreeSpec.cluster b →
+        (∃ u, ThreeSpec.reset a b u) → ∃ w, ThreeSpec.reset a b w ∧ w.length ≤ k) ↔
+    5 * n - 13 ≤ k
+Paper.fullTail (p : Nat) (hp : 3 ≤ p) (b : Nat → Nat) (valid : Binary.Valid (p + 3) b) (sync : Binary.Sync (p + 3) b) :
+  ∃ w, w.length ≤ 5 * p + 2 ∧ ∃ z, ∀ (i : Nat), i < p + 3 → Binary.eval b w i = z
+Paper.direct (p : Nat) (hp : 3 ≤ p) (b : Nat → Nat) (valid : Binary.Valid (p + 3) b) (sync : Binary.Sync (p + 3) b)
+  (top : ∃ i, i < 3 ∧ b i = p + 2) : Binary.Upper (p + 3) b
+Paper.indirect (p : Nat) (hp : 3 ≤ p) (b : Nat → Nat) (valid : Binary.Valid (p + 3) b) (sync : Binary.Sync (p + 3) b)
+  (miss : ∀ (i : Nat), i < 3 → b i ≠ p + 2) : Binary.Upper (p + 3) b
+Cluster.familyLower (p : Nat) (hp : 3 ≤ p) (w : Cluster.W) (hr : Cluster.Reset p w) : 5 * p + 2 ≤ List.length w
+Audit.sharp (n : Nat) (hn : 6 ≤ n) :
+  (∃ w, w.length = 5 * n - 13 ∧ ∀ (i : Nat), i < n → Audit.eval n w i = 2) ∧
+    ∀ (w : List Bool), w.length < 5 * n - 13 → ∃ i, i < n ∧ ∃ j, j < n ∧ Audit.eval n w i ≠ Audit.eval n w j
+Paper.sinkUpper {n m d : Nat} (hm : 6 ≤ m) (a b : ThreeCycle.Letter n) (aS bS : ThreeCycle.Letter m)
+  (embed : Fin m → Fin n) (injective : ∀ (x y : Fin m), embed x = embed y → x = y)
+  (left : ∀ (x : Fin m), a (embed x) = embed (aS x)) (right : ∀ (x : Fin m), b (embed x) = embed (bS x))
+  (one : ThreeCycle.OneCluster aS) (sync : ThreeCycle.Sync a b)
+  (enter : ∀ (x : ThreeCycle.State n), ∃ y, ThreeCycle.power a d x = embed y) : ThreeCycle.Within a b (5 * m - 13 + d)
+Paper.sharpPadding (m d : Nat) (hm : 6 ≤ m) :
+  Sink.Exact (Sink.extend (Sink.witness m) m (Sink.missingState m)) (m + d) (5 * m - 13 + d)
+'ThreeCycle.Cycle.levelBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.extremal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCycle.eitherLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeSpec.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.fullTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.indirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cluster.familyLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.sinkUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.sharpPadding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Finished UTC: 2026-12-29T20:16:24.239714+00:00
+Exit status: 0

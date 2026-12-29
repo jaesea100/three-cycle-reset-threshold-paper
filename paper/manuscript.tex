@@ -1,0 +1,2314 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,pdfauthor={Jackson Collins and Mohan Hendrick}]{hyperref}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\proofclaim}[2]{\par\addvspace{.75\baselineskip}\noindent
+  \textbf{#1.} #2\par\nobreak\smallskip\noindent\textbf{Proof.}\enspace\ignorespaces}
+\title{Sharp reset thresholds for binary automata with a three-cycle one-cluster letter}
+% Define \PaperAuthor in the submission wrapper for a named copy.
+\providecommand{\PaperAuthor}{Jackson Collins \quad and \quad Mohan Hendrick}
+\author{\normalsize\PaperAuthor}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+
+We determine the maximum reset threshold of a synchronizing
+binary automaton with a letter whose functional graph has a
+single cycle of length three. For $n\ge6$ states the maximum
+is $5n-13$. A fixed first letter admits an attaining second
+letter precisely when its graph has a path of length $n-3$
+entering the cycle. We also determine the maximum with the
+size $m\ge6$ of the sink component and the maximum entrance
+time $D$ under the distinguished letter prescribed. It is
+$5m-13+D$. The proof uses a dimension argument over
+$\mathbb{F}_2$, a case analysis of the full path with finite certificates,
+and an explicit family with a matching lower bound.
+
+\end{abstract}
+\section{Introduction}
+
+The reset threshold of a synchronizing automaton measures how
+long a word must be to erase the choice of initial state.
+The classical examples of \v{C}ern\'{y} attain $(n-1)^2$ [5].
+The conjecture that this is a universal upper bound motivates
+the study of structural restrictions on the letters [6].
+Here we ask two extremal questions. How large can that threshold
+be when one letter has a unique cycle of length three? How much of that
+threshold can be attributed to states outside the sink component?
+
+Steinberg's prime-cycle estimate gives $2n+3L-2$ for a
+three-cycle of level $L$, hence $5n-11$ at maximum level
+[1]. The one-cluster word bound of Kisielewicz and Szyku{\l}a
+recovers that estimate in the prime, single-letter case [2].
+Zhu's general one-cluster bound gives the same estimate here.
+His sharp examples have cycle length two [3]. We prove that
+the binary maximum for cycle length three is two steps smaller.
+The distinction is that the same second letter must account for
+all transitions out of the cycle and all transitions back to it.
+
+For the second question we use the classical reduction to the
+unique sink component [4]. The matching construction uses an attachment
+in which every word of the specified entrance length maps the
+whole state set onto the entire component. This gives a matching
+lower bound and quantifies the cost of imposing a proper sink.
+For a fixed total size, each state outside the sink reduces
+the maximum by four when the sink has at least six states.
+
+The main theorem below is for a two-letter alphabet. The level
+estimate holds for arbitrary alphabets. We use it to isolate
+the sole remaining shape, then give the binary upper and lower
+bounds separately. Section 7 applies the sharp result
+to automata with prescribed sink parameters.
+
+\section{Main theorem}
+
+Let $Q$ be a set of $n\ge 6$ states. A word acts on the right, so
+$q(uv)=(qu)v$. A reset word sends all states to one state. An
+automaton admitting such a word is synchronizing, and its reset
+threshold is the minimum length of a reset word.
+
+Fix a transformation $a$ whose functional graph has just one
+cycle $C$, of length three. Write
+\begin{equation*}
+L=\max_{q\in Q}\min\{j\ge 0:qa^j\in C\}.
+\end{equation*}
+
+\textbf{Theorem 1.} Among all synchronizing pairs $(a,b)$ on $n$ states
+with a distinguished letter of this kind, the maximum reset threshold
+is $5n-13$. For a fixed $a$, some $b$ attains this value if and only
+if $L=n-3$. If $L\le n-4$, every synchronizing pair with that
+first letter has threshold at most $5n-14$.
+
+\subsection{Notation and conventions}
+
+Words act on the right and are read from left to right. The
+alphabet is $\{a,b\}$ unless otherwise stated. The letter
+$a$ has the unique cycle $C$ of length three. In the full-path
+case $p=n-3\ge3$ and $N=p+2=n-1$. We write $D_0$ for the
+return destination in the relabeled witness, and $H_x(w)$
+for its number of returns from starting state $x$. The sink
+entrance depth $D$ is measured under $a$ alone. We use $\nu$ for the number of blocks and $m$ for the sink size. All congruences are modulo three unless indicated.
+When a residue is used as a state or a label, we take its
+representative in $\{0,1,2\}$.
+
+The proof separates two issues. A dimension argument gives a bound
+in terms of the distance to the cycle. It settles all shapes except
+one path entering the cycle. The sharp estimate for that path uses
+the binary alphabet. In Section 5 the hypothesis that no
+short reset exists forces the span of triples reached within
+$t$ steps to have dimension exactly $t+1$. When $Cb$ contains
+the top state, this constrains the spacing of the other two
+images. Otherwise the same dimension count forces successive
+exits from nested intervals. The two arguments end by
+constructing resets or contradicting the time needed to
+reach the exceptional state.
+
+\section{A bound in terms of the maximum distance}
+
+\textbf{Proposition.} For a synchronizing automaton with the distinguished
+letter $a$ above, over any finite alphabet, the reset threshold is at
+most $2n+3L-2$.
+
+\textbf{Proof.} Put $P=a^L$. This transformation sends $Q$ into $C$ and
+permutes $C$. Call a word $u$ separating if $uP$ sends the three
+states of $C$ to three distinct states. The empty word is separating.
+A reset word is not separating. Choose a shortest nonseparating word
+$w$ and put $d=|w|$.
+
+For $s\in C$ define the vector $f_s\in\mathbb{F}_2^Q$ by
+$f_s(q)=1$ if $qP\ne s$ and $0$ otherwise. For a word $u$ define
+the linear functional
+\begin{equation*}
+\lambda_u(f)=\sum_{q\in C} f(qu).
+\end{equation*}
+By definition, $f_s(qu)$ counts whether $(qu)P$ differs from $s$.
+Thus the test is the parity of the number of starting states
+$q\in C$ for which $q(uP)\ne s$, counting repeated images.
+If $u$ is separating then $\lambda_u(f_s)=0$ for every $s$,
+since exactly two of its projected images differ from $s$.
+Conversely, if all three tests vanish, each state of $C$ occurs an
+odd number of times among the three projected images. Each occurs
+once. Choose $s$ with $\lambda_w(f_s)=1$.
+
+For $1\le j\le d$, write $w=u_jv_j$ with $|v_j|=j$, and put
+$g_j(q)=f_s(qv_j)$. Then
+\begin{equation*}
+\lambda_{u_i}(g_j)=\lambda_{u_iv_j}(f_s)
+=\begin{cases}
+0 & j<i,\\
+1 & j=i.
+\end{cases}
+\end{equation*}
+Indeed $g_j(qu_i)=f_s((qu_i)v_j)=f_s(q(u_iv_j))$.
+The diagonal uses $u_iv_i=w$. The zero entries follow from $|u_iv_j|=d-i+j<d$.
+Thus $g_1,\ldots,g_d$ are independent. To count two more vectors,
+choose distinct $x,y\in C$. Every $\lambda_{u_i}$ vanishes on
+$f_{xP}$ and $f_{yP}$, because $|u_i|<d$. In a linear relation
+among these two vectors and the $g_j$, apply the functionals in
+the order $i=d,d-1,\ldots,1$. This eliminates the coefficients
+of the $g_j$ one at a time. The remaining two vectors are independent
+because their restrictions to $x,y$ are $(0,1)$ and $(1,0)$.
+Hence $d+2\le n$.
+
+Write $F=wP$. If $CF$ has one state, $PF$ resets the automaton.
+Otherwise $CF$ is a two-element subset of $C$, and some two-element
+subset $B$ of $C$ is collapsed by $F$. The three powers
+$a^0,a^1,a^2$ act transitively on two-element subsets of $C$.
+Choose $0\le r\le 2$ with $(CF)a^r=B$. Then $PFa^rF$ is a reset
+word of length at most
+\begin{equation*}
+\begin{aligned}
+L+2(d+L)+2 &= 3L+2d+2 \\
+           &\le 3L+2(n-2)+2 \\
+           &= 2n+3L-2.
+\end{aligned}
+\end{equation*}
+This proves the proposition. $\square$
+
+\section{Reduction to a single path}
+
+A state at distance $L$ visits $L$ distinct states outside $C$
+before entering it. A repetition before entry would give a second
+cycle. Thus $L\le n-3$. If $L\le n-4$, the proposition gives
+$2n+3(n-4)-2=5n-14$.
+
+If $L=n-3$, the path uses every state outside $C$. Label the
+entry state $2$, its successor $0$, and the next state $1$.
+Label the state at distance $j$ by $j+2$ for $1\le j\le n-3$.
+In these coordinates,
+\begin{equation*}
+0a=1,\qquad 1a=2,\qquad 2a=0,\qquad ia=i-1\quad(3\le i<n).
+\end{equation*}
+\begin{figure}[!htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(310,54)
+\put(9,27){\makebox(0,0){$N$}}
+\put(35,27){\makebox(0,0){$\longrightarrow$}}
+\put(65,27){\makebox(0,0){$N-1$}}
+\put(95,27){\makebox(0,0){$\longrightarrow$}}
+\put(116,27){\makebox(0,0){$\cdots$}}
+\put(140,27){\makebox(0,0){$\longrightarrow$}}
+\put(161,27){\makebox(0,0){$3$}}
+\put(185,27){\makebox(0,0){$\longrightarrow$}}
+\put(211,27){\makebox(0,0){$2$}}
+\put(236,37){\makebox(0,0){$\nearrow$}}
+\put(264,47){\makebox(0,0){$0$}}
+\put(264,27){\makebox(0,0){$\downarrow$}}
+\put(264,7){\makebox(0,0){$1$}}
+\put(236,17){\makebox(0,0){$\swarrow$}}
+\end{picture}
+\caption{The full path under $a$. Each arrow represents one application of $a$. The cycle begins at the entry state $2$.}
+\label{fig:path}
+\end{figure}
+
+Relabeling conjugates both transformations by the same bijection.
+For each word the new image of the full state set is the relabeling
+of its old image, so the reset threshold is unchanged.
+
+\section{The full path}
+
+Write $p=n-3$, $N=p+2$, and $Q=\{0,\ldots,N\}$. The goal is
+$5p+2$. In the standard coordinates define
+\begin{equation*}
+\phi(x)=\begin{cases}x&x\le2,\\4+2x\pmod3&x>2.\end{cases}
+\qquad
+xa^k=\begin{cases}x-k&x>k+2,\\
+\phi(x)+k\pmod3&x\le k+2.\end{cases}                        \tag{1}
+\end{equation*}
+Thus $\phi(xa)=\phi(x)+1$ modulo three. Write
+$F_u(x)=\phi(xu)+p\pmod3$ for the image under $ua^p$.
+A failure is a word $u$ for which $F_u$ is not injective on $C$.
+Write $\lambda(z)=za^p$ for the projected label of a state.
+An exponent list $(k_0,\ldots,k_r)$ denotes
+$a^{k_0}ba^{k_1}\cdots ba^{k_r}$, of cost $\sum_i k_i+r$.
+
+\textbf{Full-path lemma.} Every synchronizing pair with this first
+letter admits a reset word of length at most $5p+2$.
+
+\textbf{Proof.} Assume that no reset has length at most $5p+2$.
+We treat separately the cases where $Cb$ contains $N$ and
+where it does not. The argument covers all $p\ge3$
+and all total second letters on $Q$.
+
+By Section 3 a shortest failure exists and has length
+at most $n-2=p+1$. A failure of length at most $p$
+would give a reset by the two-use construction, since
+$3p+2|w|+2\le 3p+2p+2=5p+2$ for such a word $w$. Hence the shortest failure has length exactly $p+1$.
+In particular $\sigma(i)=\phi(ib)$ for $i\in C$ is a permutation.
+The equation
+\begin{equation*}
+\phi(xb)=\sigma(\phi(x))                                       \tag{2}
+\end{equation*}
+cannot hold everywhere, since then both letters would permute
+the phase classes.
+
+\paragraph{Roadmap for the full-path proof.}
+Both branches use the same dimension count.
+\begin{center}
+\begin{tabular}{@{}llp{0.57\linewidth}@{}}
+\toprule
+Case & Location & Step \\
+\midrule
+Both & 5.1 & Count the span of short cycle images.\\
+$N\in Cb$ & 5.2--5.8 & Exclude the single and spaced landings.\\
+ & 5.9--5.10, A & Exclude the adjacent orders by a last-jump test.\\
+$N\notin Cb$ & 5.11--5.15 & Find the unique phase exception. Exclude first exits at 0 or 2 and the two-block case at 1.\\
+ & B.1--B.7 & For longer sequences starting at 1, compare two bounds on the time to reach a late jump.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the main ideas, read Sections 5.1, 5.3 and 5.11 first.
+The remaining sections verify the cases in the table.
+
+\subsection{A dimension constraint on short words}
+
+Here $P=a^p$. Throughout this proof, separation means that the
+three images have distinct phases, since $a^p$ adds $p$ to each phase.
+For $0\le t\le p$ let $U_t$ be the span over $\mathbb{F}_2$ of the
+indicators of $Cu$ for $|u|\le t$. These images have three distinct
+states.
+
+\proofclaim{Lemma (Dimension)}{$\dim U_t=t+1$.}
+The suffix vector of length $j$ is the function
+$x\mapsto f_s(xv_j)$, with $v_j$ the last $j$ letters of a
+fixed shortest failure and $s$ a phase detected by that failure.
+The two initial masks and the first $p-t$ suffix vectors
+annihilate $U_t$: each test uses a word of length at most $p$.
+Their independence gives $\dim U_t\le p+3-(p-t+2)=t+1$.
+The prefixes of lengths $0,\ldots,t$ of a shortest failure pair
+triangularly with suffix vectors of lengths $p+1,p,\ldots,p+1-t$,
+with diagonal entries one. Indeed a prefix of length $i$
+paired with the suffix of length $p+1-j$ gives the test
+on a word of length $p+1+i-j$. It vanishes for $i<j$
+and equals one for $i=j$. This proves the reverse inequality.
+
+Consequently at most $t$ off-cycle states can be successively
+exposed by words of length at most $t$, where each state occurs
+in its chosen triple and in none of the preceding triples.
+The indicators of these triples, together with that of $C$, are
+independent by inspection of the exposed coordinates in reverse
+order.
+
+\subsection{A cycle state reaches the top in one step}
+
+Suppose $ib=N$ for some $i\in C$. \proofclaim{Claim (First failure)}{The word $w=ba^{p-1}b$ is a failure.}
+Suppose otherwise. For each $3\le z\le N$ the word $u=ba^{N-z}$
+sends $i$ to $z$ and the other two cycle states to smaller states.
+Both $u$ and $ub$ are separating, using the supposition at $z=3$.
+Induction on $z$ gives (2), because the two smaller states already
+have their prescribed output phases and the remaining phase is
+forced. This contradicts synchronization.
+
+Set $F=F_w$. A reset can use
+\begin{equation*}
+a^{p-s}w a^\mu w a^{p-e},\qquad
+\mu=\begin{cases}p+r&s+e\ge r,\\p+r-3&s+e<r,\end{cases}
+\end{equation*}
+where $0\le s\le1$ and $0\le r,e\le2$. The first block leaves
+only $0,\ldots,2+s$. For each such $x$, require
+$F((F(x)+r)\bmod3)=d$ for a common $d$. When $s+e<r$, the
+middle block has length $p+r-3$. In this case require $r=2$
+and, for each $x\in\{0,\ldots,2+s\}$ with $F(x)=2$, also
+$F(3)=d$. By (1),
+the only possible off-cycle intermediate state is then 3.
+Take $e=0$, or $e=1$ with $d\ne2$, or $e=2$ with $d=1$.
+The last block reaches the cycle and the result is $d-e$ modulo
+three. Indeed, with projected label $d$, the largest possible
+state is $N$ for $d=2$, $N-1$ for $d=0$ and $N-2$ for $d=1$.
+The restrictions on $e$ ensure that this state is at most
+$p-e+2$. For the short middle block $\mu=p-1$, only $N$
+can leave a point outside the cycle, and then the point is 3. The length is
+$4p+2+\mu-s-e\le5p+2$ since $\mu\le p+s+e$.
+
+Since $w$ is a failure, the triple $(F(0),F(1),F(2))$
+is non-injective. There are $3(3^3-3!)=63$ possible
+four-entry tables under this restriction. For each table loop over
+$s=0,1$ and $r,e=0,1,2$. Form the set of values
+$F((F(x)+r)\bmod3)$ for $0\le x\le2+s$. In the short
+middle case discard $r\ne2$ and include $F(3)$ if any
+tested $F(x)$ equals 2. Retain the table as exceptional
+only if no choice gives a singleton satisfying the final
+condition on $e$. This gives seven tuples.
+In order $0,1,2,3$ they are
+\begin{equation*}
+\begin{gathered}
+(0,2,2,0),\quad(0,2,2,1),\quad(2,0,0,1),\quad(2,1,2,0),\\
+(2,2,0,1),\quad(2,2,1,0),\quad(2,2,1,1).
+\end{gathered}
+\end{equation*}
+Put $f=F_b$. Since $b$ sends some cycle state to $N$
+and $f$ permutes $C$ on restriction to $C$, the equality
+$f(x)=2$ for $x\in C$ holds exactly when $xb=N$. Indeed
+$\phi(N)+p\equiv2$, and $Na^{p-1}=3$. Otherwise
+$xb\le N-1$ and $(xb)a^{p-1}=(f(x)-1)\bmod3$.
+Consequently for $x\in C$, $F(x)=f(3)$ if $f(x)=2$ and
+$F(x)=f((f(x)-1)\bmod3)$ otherwise. For $x=3$ the first
+alternative holds if $3b=N$, the second otherwise. For clarity, let $i$ be the unique cycle input with
+$f(i)=2$. For $x\ne i$ the two values $F(x)$ are
+$f(2)$ and $f(0)$ in the order prescribed by the
+labels 0 and 1. Try the six permutations of $f$ on $C$
+and the three possible values of $f(3)$. If $3b=N$
+use $f(3)=2$ and $F(3)=2$, otherwise use
+$F(3)=f((f(3)-1)\bmod3)$. The only surviving
+possibilities are $F=(2,1,2,0)$ and $(2,2,0,1)$
+with $i=0$, giving
+\begin{equation*}
+0b=N,\qquad 3b<N,\qquad f(3)=2,\qquad
+\{f(1),f(2)\}=\{0,1\}.                                        \tag{3}
+\end{equation*}
+For $4\le k\le N$ the states
+$x=(1b)a^{N-k}$ and $y=(2b)a^{N-k}$ are smaller than $k$.
+Since $ba^{N-k}b$ is separating, the three labels $f(k),f(x),f(y)$
+are distinct. Hence $f(k)=3-f(x)-f(y)$ in integer arithmetic.
+
+\textbf{Direct case certificates.} For $3\le p<12$ this recurrence
+determines every label from the four initial transitions. The
+remaining choices are covered by finite trees. At a branch an entry
+of $b$ is tested against a specified value. A leaf gives one reset
+word for all remaining maps. The checker permits any allowed output
+at every visit to a state, so its positive answer suffices for
+each fixed map. More precisely, give each entry a set of
+possible values. The initial sets for $0,1,2,3$ are singletons.
+For $k\ge4$ allow every $v\in Q$ with $\lambda(v)=f(k)$.
+At a test $ib=v$, split that set into its intersection
+with $\{v\}$ and its complement within the set.
+
+To construct the initial sets, enumerate $(x,y,j)=(1b,2b,3b)$ below
+$N$ satisfying (3). Discard a triple as soon as the two
+labels in the recurrence agree. For $p=3,\ldots,11$ the
+remaining counts are respectively
+$4,8,12,12,18,24,24,32,40$. At each leaf start with all
+states. For the exponent list $(k_0,\ldots,k_r)$ apply
+$a^{k_i}$ and take the union of the allowed $b$-images
+for $i<r$. Apply $a^{k_r}$ alone at the end. Check that
+the result is contained in the indicated singleton and
+$\sum_i k_i+r\le5p+2$. The supplied Python checker
+reads the standalone JSON trees and performs these tests.
+The keys are $p,x,y,j$ joined by underscores. For example
+the key for $(3,0,1,2)$ has the single leaf with target 2
+and list $(1,0,2,0,0,0,2,0,1)$.
+
+\subsection{Why the top landings are spaced}
+
+Order the two images as $X,Y$ so that $\lambda(X)=0$
+and $\lambda(Y)=1$. Put $g=N-X$ and $h=N-Y$.
+Both are positive. If $X$ is off the cycle then $g\equiv1$
+modulo three, and if $Y$ is off the cycle then $h\equiv2$.
+This follows by substituting the two images in (1).
+
+Use the labels $f$ unchanged if $f(1)=0$ and interchange
+labels 0 and 1 otherwise. This is a single permutation of
+the output labels, chosen once from $f(1)$ and applied to
+every state. Denote the resulting function by $\widehat f$ and put
+\begin{equation*}
+\delta(z)=\widehat f(z)-((2+\phi(z))\bmod3).
+\end{equation*}
+This is an integer difference. On $C$ it is zero, while
+$\delta(3)=2$. Extend it by zero to all integers below 3.
+For $4\le k\le N$ we have
+\begin{equation*}
+\delta(k)+\delta(k-g)+\delta(k-h)=0.                         \tag{7}
+\end{equation*}
+In fact the triple $Cba^{N-k}$ has all three phases. Its
+three $\widehat f$-labels are distinct because the word with one more
+$b$ is still separating. Each of the two label sums is therefore
+3. The triple consists of $k$ and the descendants of $X,Y$.
+When one of those descendants reaches the cycle, its difference
+is zero, exactly as prescribed by the extension. This proves (7).
+
+\proofclaim{Lemma (Spacing)}{If either landing is off the cycle, then $X\notin C$ and either $h=2g<p$ or $p\le2g$ and $Y\in C$.}
+A difference of $-2$ requires $k\equiv1$ modulo three, since
+the subtracted label must be 2. A difference of $2$ requires
+$k\equiv0$, since the subtracted label must be 0. Assume at
+least one of $X,Y$ lies off the cycle. The first gap is strictly
+smaller than $p$. The gaps cannot be equal by their residues
+when both images are off the cycle. At the first gap plus 3,
+(7) gives $-2$. Thus the first gap is $g$, with $g\equiv1$,
+and $g<h$. In particular $X$ is off the cycle.
+
+The differences vanish from 4 through $g+2$, and
+$\delta(g+3)=-2$. If $h<\min(2g,p)$, then at $h+3$
+the term with lag $g$ is zero and the term with lag $h$
+is 2. This would give $-2$ at an index congruent to 2,
+which is impossible. If $2g<\min(h,p)$, then at $2g+3$
+the term with lag $g$ is $-2$ and the term with lag $h$
+is zero. This would give $2$ at an index congruent to 2,
+also impossible. Since an off-cycle $Y$ would have $h<p$,
+these alternatives force $h=2g$ if $2g<p$, and $Y\in C$
+otherwise. Consequently either
+\begin{equation*}
+2g<p,\quad h=2g,
+\qquad\text{or}\qquad p\le2g,\quad Y\in C.
+\end{equation*}
+The latter alternative has only the two nonzero differences
+at 3 and $g+3$, since for $k\le N$ the lag $h$ contributes
+zero and $k-g\le g+2$. If both $X,Y$ are on the cycle,
+only the difference at 3 survives. These are distinct cases
+requiring separate reset arguments.
+
+Finally all differences are even by (7) and the initial
+values. At a state of phase 2 the subtracted label is 1,
+so the only possible even difference is zero. This gives
+$\widehat f(z)=1$ throughout that phase class.
+
+\subsection{A single landing above the cycle}
+
+For the rest of the direct branch take $p\ge12$.
+Suppose $1b,2b\in C$. Then $\widehat f(z)=2+\phi(z)$
+for $z\ne3$ by (7). We first bound the other images.
+
+\proofclaim{Claim (Single landing)}{For $i\ge4$ we have $ib\le2$ or $ib\ge i-1$.}
+Otherwise $3\le ib\le i-2$ and $ba^{N-i}ba^{ib-3}$
+has length $N-i+2+ib-3\le p-1$ and sends 0 to 3.
+The other two inputs after the first descent are on the cycle,
+so after the second they are on the cycle or above 3, since
+only 0 on the cycle jumps to $N$ and $ib-3\le p-3$.
+Both obey (2) by the difference recurrence. Separation before
+and after the next $b$ forces (2) at 3 as well, against (3).
+
+Suppose $1b=u\in C$, $2b=v\in C$, $f(1)=0$, $f(2)=1$
+and $j=3b\ge3$. Here $p\ge12$. The difference recurrence
+gives $f(z)=2+\phi(z)$ modulo three for $z\ne3$.
+In particular $u+p\equiv0$, $v+p\equiv1$ and
+$j\equiv p+2$ modulo three. Put $d=j$ if $j\le5$ and
+$d=(p+2)\bmod3$ otherwise. Then $d\le5$, $d+j\le N$,
+$d+1\equiv p$ and $j\ne d+3$. For the sum bound in the
+second case use $j<N$ and $j\equiv N$, so $j\le N-3$.
+
+The word
+\begin{equation*}
+a^p b a^{p-1} b a^d b a^{p-1} b a^{j-3} b a^p
+\end{equation*}
+has length $4p+d+j\le5p+2$. The first two occurrences of
+$b$ take the cycle to $\{j,v,N\}$, since the preceding
+descent takes $N,u,v$ to $3,2,0$. For $z=j,N$ the state
+$za^d$ has phase 1 and is not 3, because neither $j$ nor
+$N$ is $d+3$. Thus $f(za^d)=0$, and its image under $b$
+cannot be $N$. Applying $ba^{p-1}$ therefore gives 2.
+On the other hand $va^d=0$, which gives 3 under the same
+$ba^{p-1}$. The remaining images under $ba^{j-3}$ are
+$va^{j-3}=0$ and $ja^{j-3}=3$. The final $ba^p$ sends
+both to 2. This excludes the stated subcase.
+
+\subsection{When all three remaining images are on the cycle}
+
+Keep $p\ge12$, $f(1)=0$, $f(2)=1$, and now take $j=3b\in C$
+with $u=1b,v=2b$ also on the cycle. For $r=p\bmod3$ we have
+$(u,v,j)=(-r,1-r,2-r)$ modulo three. Write an exponent list
+for a word with one $b$ between consecutive powers of $a$.
+The common prefix $(p,p-1,p+1,p-1)$ takes the full set to $\{j,N\}$.
+Indeed the successive images after the first three letters $b$
+are $\{N,u,v\}$, $\{j,v,N\}$ and $\{N,v\}$.
+
+\noindent\textbf{Finishing the common prefix.}\enspace For $r=0$, $f(N)=1$. The preceding bound gives
+$Nb\le2$ or $Nb\ge N-1$. This forces $Nb=1$.
+Append $b^2$ to reach 1.
+For $r=1,2$ put $k=N-r+1$. Then $f(k)=0$ and
+$kb\in\{u,p+1\}$ by (1) and the same lower bound. If $kb=u$, append $a^{r-1}b$
+to reach $u$, since $ja^{r-1}=1$ and $Na^{r-1}=k$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & Exponents & Length\\
+\midrule
+$r=0$ & $(p,p-1,p+1,p-1,0,0)$ & $4p+4$\\
+$r=1,2$, $kb=u$ & $(p,p-1,p+1,p-1,r-1,0)$ & $4p+3+r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the remaining case $r=1,2$ and $kb=p+1$, let $x=4b$, so $f(4)=2$.
+
+\noindent\textbf{When $x=N$.}\enspace Use
+\begin{equation*}
+(p,p-1,p-2,p-1,p)\qquad\text{(length }5p\text{)}.
+\end{equation*}
+ The second $b$ gives $\{j,v,N\}$,
+the next descent gives $\{0,2,4\}$ and the third $b$ gives
+$\{N,v\}$. The last $ba^p$ from $\{3,0\}$ gives 2.
+
+\noindent\textbf{When $x\ne N$.}\enspace Put $(s,t)=((r+1)\bmod3,0)$ for $x\in C$
+and $(s,t)=(x-1,x-2)$ otherwise. Use
+\begin{equation*}
+(p,r-1,p-2,s,r-1,p-2,t)\qquad\text{(length }3p+2r+s+t\text{)}.
+\end{equation*}
+ The first two occurrences
+of $b$ give $\{N,u,v\}$ and $\{p+1,v,j\}$. Descent by
+$p-2$ gives $\{3,2,4\}$, so the next $b$ gives $\{j,v,x\}$.
+The power $a^s$ sends $j,x$ to 0 and $v$ to 2, by (1).
+The next two occurrences of $b$ therefore give $\{N,v\}$
+and $\{p+1,N\}$. Descent by $p-2$ gives $\{3,4\}$.
+Finally $j,x$ agree after $a^t$, at $j$ for $x\in C$ and
+at 2 otherwise. For $x\in C$
+we have $s+t\le2$, and otherwise $x\le p-1$ since
+$x\equiv N$ and $x<N$. Thus the cost is at most $5p+2$.
+
+\subsection{The other single-landing cases}
+
+Keep $1b,2b\in C$ and put $j=3b$, $r=p\bmod3$.
+For the reversed labels $f(1)=1,f(2)=0$ we have
+$f(i)=2-\phi(i)$ except at 3. The following lists cover the three cases.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & Exponents & Length\\
+\midrule
+$r=0$ & $(p-2,0,p-1,p+1,p-1,p)$ & $5p+2$\\
+$r>0$, $3\le j\le5$ & $(p,p-1,r+1,r-1,p-1,p)$ & $4p+2r+3$\\
+$r>0$, otherwise & $(p,p-1,0,1,p-1,p)$ & $4p+4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{When $r=0$.}\enspace  After $a^{p-2}$ the
+set is $\{0,1,2,3,4\}$. Its $b$-image lies in
+$\{1,0,N,j,4b\}$ with the last three points of phase 2.
+On phase 2 we have $f=0$, hence $ba^{p-1}$ gives 2.
+The other two inputs give 0 and 3. From $\{0,2,3\}$
+the next $ba^{p+1}$ gives $\{0,1\}$, then
+$ba^{p-1}$ gives $\{3,0\}$ and $ba^p$ gives 2.
+
+For $r=1,2$ let $u=(4-r)\bmod3$, $v=3-r$,
+so $1b=u,2b=v$. After $a^pba^{p-1}b$ the set is
+$\{N,j,v\}$. If $3\le j\le5$ then $j=r+2$.
+In the second row,
+$a^{r+1}$ gives $p+1-r,0,1$ respectively.
+In the third row the inputs are still $N,j,v$.
+For the first two inputs in either case the next $ba^d$
+with $d=r-1$ or 1 respectively gives phase 1 and avoids
+3. Indeed the inputs are on the cycle or at least 6,
+so the lower bound just proved applies. The third input
+goes to 0 since $ua^{r-1}=0$ and $vb=2$.
+Now $ba^{p-1}$ sends the phase-1 points to 0
+and 0 to 3. The last $ba^p$ finishes at 2.
+The last two lists cost at most $4p+7\le5p+2$.
+The first has length exactly $5p+2$.
+
+\subsection{One further landing with a large gap}
+
+Here $p\le2g$, $g\ge4$, $X=N-g$, $Y\in C$. Put $\eta=p-g$.
+At length $\eta+1$ the indicators of $C$ and
+$Cba^s$ for $0\le s\le \eta$ form a basis by their
+distinct maxima $N-s$.
+\proofclaim{Claim (Paired coordinates)}{For any word of length at most $\eta+1$, the cycle image contains $z$ exactly when it contains $z+g$, for $3\le z\le g+1$.}
+The two coordinates agree on every basis vector,
+since the two tail entries are $N-s,N-g-s$ until
+the latter drops below 3.
+
+For $V=ba^{\eta-1}b$ the image $CV$ is
+$\{(g+3)b,j,2b\}$ in either order. The cycle landing has
+phase $1-p$, hence descends to 2 since $g\equiv1$.
+The other two landings $N,X$ descend to $g+3,3$.
+Write $j=3b$ and $r=p\bmod3$. For $1b=X$
+$f(g+3)=0$ by (7). Hence $3\le j\le g+1$
+is impossible, since $j+g$ would have to equal
+$(g+3)b$ but has projected label 1 under $a^p$
+since $\lambda(j)=2$ and $g\equiv1$.
+Thus $j\le2$ or $j\ge g+2$.
+Also $j<p$ by its label and $j<N$.
+
+Still assuming $1b=X$, write $v=2b$. The prefix with exponents
+$(p,p-1,r,\eta-1)$ and a trailing $b$ leaves
+$j$ and points with label $\lambda=1$.
+Indeed after the second $b$ we have $\{N,j,v\}$.
+The descent by $r$ takes $N,j$ to phase 2 and
+$v$ to 1. Under $b$ these give label 1 and $X$
+respectively. The descent by $\eta-1$ again takes
+label 1 to phase 2 and $X$ to 3. Put $u=(p+1)\bmod3$. The two continuations and total lengths are
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & Exponents & Length\\
+\midrule
+$j\le2$ & $(u,p-1,p)$ & $5p-g+r+u+3$\\
+$j\ge g+2$ & $(j-3,p)$ & $4p-g+r+j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{When $j\le2$.}\enspace
+The first descent sends $j$ to 0 and the other
+points to phase 2. After $ba^{p-1}$ these yield
+3 and 0 respectively, then $ba^p$ gives 2.
+
+\noindent\textbf{When $j\ge g+2$.}\enspace
+The label-1 points are at most $p$, so the descent
+gives phase 0 at most $g+1$, while $j$ reaches 3.
+All these inputs have $f=2$ by (7) and (3).
+Both lengths are at most $5p+2$ since $g\ge4$, $r+u\le3$ and $j<p$.
+
+For $2b=X$ we have $f(g+3)=1$.
+If $p<2g$, the image of $V$ containing $X$
+must contain $X+g=N$, impossible by the three
+labels. Hence $p=2g$, $X=g+2$, $1b=2$.
+If $j\ge g+3$, the same test requires $j-g$
+in the image, yet its label is 0 and the only
+possible candidate $(g+3)b$ has label 1.
+Also $j\ne g+2$ by phase, so $j\le g+1$.
+The indicators of $C,Cb,Cba$ form a basis at length 2
+by their distinct maxima. The image $Cb^2$ contains $Xb$.
+Consequently an off-cycle value of $Xb$ must be
+one of $N,X,N-1,X-1$. Its label is 1 by (7),
+leaving only $X-1$, which would require $N-1$
+in the same image. The coordinate pair $X-1,N-1$ agrees on that basis.
+But $Cb^2=\{Nb,X,Xb\}$ cannot contain $N-1$ since
+$f(N)=2$. Thus $Xb=2$.
+The following list resets to 2
+\begin{equation*}
+(2g,2g-1,g,g-1,g-1,g,0)\qquad\text{(length }8g+3\text{)}.
+\end{equation*}
+ After the first two occurrences of $b$
+the set is $\{j,N,X\}$, then successively
+$\{2,X\}$, $\{X,j\}$, $\{j,N\}$ and $\{2\}$.
+Indeed $ja^g=1$, $ja^{g-1}=0$ and $Xa^{g-1}=3$.
+The cost is $8g+3\le10g+2$.
+
+The only remaining landings have $2g<p$ and
+$\{1b,2b\}=\{N-g,N-2g\}$. We distinguish $g>1$
+from the two orders at $g=1$.
+
+\subsection{Excluding the spaced landings}
+
+Suppose $g>1$ and $2g<p$ in the spacing argument, so
+$g\ge4$ and $g\equiv1\pmod3$. Set $s=p\bmod3$ and $j=3b$.
+Write $1b=N-(3-e)g$ and $2b=N-eg$, where $e=1$ or 2.
+Thus $f(x)=e-1$ at phase 2 by the even-difference argument.
+
+\proofclaim{Claim (Required landing)}{At least one of $N,j$ reaches $N-e$ under $a^sb$.}
+Starting from the cycle, apply
+$ba^{p-1}ba^{p+1}ba^{p-1}b$. The successive sets just after
+the last three occurrences of $b$ in this word are
+\begin{equation*}
+\{N,j,N-eg\},\qquad \{N,N-2g\},\qquad \{N,j\}.
+\end{equation*}
+Indeed $N,N-g,N-2g$ go to $3,2,0$ under $a^{p-1}$ and
+to $0,1,2$ under $a^{p+1}$. Also $ja^{p+1}=0$.
+For either $y=N,j$ the state $ya^s$ has phase 2. Among
+$N,N-1,N-2,N-3$ only $N-e$ has projected label $e-1$
+under $a^p$. If both landings miss $N-e$, their state numbers are at most $N-4=p-2$. Therefore
+$a^{p-s-2}$ sends both to the same cycle state, because
+they have the same phase and $p-2\le p-s$ for $0\le s\le2$.
+Including the initial $a^p$
+and the final $a^sb a^{p-s-2}$ gives length $5p+2$.
+Thus a landing at $N-e$ is necessary.
+
+We now exclude it. Group the tail into classes $G_R$ of
+states $3+R+tg$ with $0\le R<g$ and $t\ge0$.
+The index $t$ is the level in this class. Write
+$A=(N-3)\bmod g$ and $B=(N-e-3)\bmod g$.
+Then $A=(B+e)\bmod g$ and $A\ne B$.
+
+For $4\le k\le N$ let $R_k=Cba^{N-k}$. The indicators
+of $C,R_N,R_{N-1},\ldots,R_{k-1}$ are a basis of
+$U_{N-k+2}$ by the dimension constraint: each triple
+introduces its largest state, and the count is $N-k+3$.
+Hence the indicator of $R_k b$ lies in this span.
+Each generator has tail entries in just one class, in
+consecutive levels, and these entries are the terms of $i,i-g,i-2g$ that remain at least 3 for its index $i$.
+
+Two tests follow for $R_kb$.
+
+\begin{itemize}
+\item If $3+R+g<k-1$, each generator meeting $G_R$ contains
+  all three levels of a consecutive triple in that class.
+  Its three phases are distinct. For each phase $a_*$ the
+  indicator of the points in $G_R$ of phase different from
+  $a_*$ has even sum on every generator. The same holds
+  on $R_kb$. Since its three phases are distinct, membership
+  in $G_R$ is identical for all three outputs.
+\item If $3+R<k-1$, the indicator of levels in $G_R$ not
+  congruent to 2 modulo three has even sum on every
+  generator. A generator meeting this class has either
+  two levels $0,1$ or three consecutive levels. On the
+  tail, a point at level $t$ has state number congruent to $R+t$.
+  Hence a single member of $G_R$ in $R_kb$ must have state number
+  congruent to $R+2$. If exactly two members occur and the
+  third is on the tail, that third state number is congruent to
+  $R+2$: the two members have distinct residues, and neither
+  can be the excluded residue since the sum is even. The three tail
+  residues are distinct because their phases are distinct.
+
+\end{itemize}
+
+Suppose $(ya^s)b=N-e$. If $ya^s$ is on the cycle it must
+be 2, whose image is $N-eg\ne N-e$. Otherwise write
+$ya^s=r+\rho g$ with $3\le r\le g+2$ and $\rho\ge0$.
+Thus $y=r+\rho g+s$. At $k=r+g$ the triple $R_kb$ consists
+of $(r+g)b,rb,W$, where $W$ is the image of a cycle
+state and belongs to $G_A$. The cycle state is
+$(5-r)\bmod3$, by (1). Its image belongs to $G_A$
+because the three possibilities are $N,N-g,N-2g$. In particular $W=2b$ at $r=3$
+and $W=1b$ at $r=4$.
+
+If $r\ge4$ and $r+2g\le N$, all the images
+$(r+ig)b$ for $0\le i\le \rho$ belong to $G_B$. Indeed
+for $i\ge2$ the triple at $k=r+ig$ has inputs
+$r+ig,r+(i-1)g,r+(i-2)g$ and the first test applies
+to $B$ since $B\le g-1$. This propagates the membership
+back to the first two inputs, including when $\rho<2$ by
+using the triple at $r+2g$.
+
+If $r+2g>N$, then $\rho\le1$ and $r\ge4$. A single member
+of $G_B$ at $k=r+g$ would be $N-e$, requiring
+$r\le B+4$ by the first test and $N-e\equiv B+2$
+by the second. Writing $N-e=3+B+tg$ gives
+$t\equiv2\pmod3$. Thus $t\ge2$ and
+$N\ge3+B+2g+e\ge r+2g$, impossible. Hence in this
+case also both $rb,(r+g)b$ belong to $G_B$.
+
+For $r\ge4$ the second test for $B$ now gives
+$W\equiv B+2$. For $A$ the first test gives $r\le A+4$
+and the second gives $W\equiv A+2$. Thus $A\equiv B$
+modulo three. Since $A=(B+e)\bmod g$ and $g\equiv1$,
+this is possible only for $e=1$, $B=g-1$, $A=0$.
+Then $r=4$, $W=1b=N-2g$ and $W\equiv2$, so $s=2$.
+The state $y=6+\rho g$ lies in class 3, excluding $y=N$.
+To exclude $y=j$, use the triple at $k=3+g$.
+Its third output $2b=N-g$ is in $G_A$ and has residue
+0 modulo three. It cannot be alone there by the second
+test. The first test at $k=3+2g$ forces $3b$ and $(3+g)b$
+to agree in membership in $G_A$. Thus $j\in G_A$,
+contrary to its class 3.
+
+It remains to consider $r=3$. At $k=3+2g$ the first
+test applies to every class except possibly $g-1$.
+If $B<g-1$, the same propagation as before gives
+$3b,(3+g)b\in G_B$. If $B=g-1$, at least one
+of the three outputs at $3,3+g,3+2g$ belongs to
+$G_B$ by propagating down from $\rho$ until that triple.
+The first test excludes all other classes for $3b$
+and $(3+g)b$. Thus in either case neither is in $G_A$,
+and if $j$ is on the tail it is in $G_B$.
+At $k=3+g$, the sole member of $G_A$ is $W=2b=N-eg$.
+If $A<g-1$, the second test gives $W\equiv A+2$.
+Since $W\equiv s+2-e$, this implies $A\ne s$.
+If $A=g-1$ the same inequality is automatic since
+$g\ge4$. Likewise when $B<g-1$ the two members
+in $G_B$ force $W\equiv B+2$, giving $B\ne s$,
+and $B=g-1$ again gives $B\ne s$ automatically.
+Yet $y=3+\rho g+s$ lies in class $s$. This excludes
+both $N$ and $j$ and finishes the spaced case.
+
+\subsection{The two adjacent orders}
+
+Put $j=3b$, $r=p\bmod3$. For $(1b,2b)=(p+1,p)$
+we have $f(i)=i-1$ modulo three, and for $(p,p+1)$
+we have $f(i)=2-i$. This follows by induction from
+(3) and the recurrence on consecutive triples.
+Thus for every word of length below $p$ the three
+cycle images have distinct residues, by appending $b$.
+For length at most $p-2$ they are either all on the
+cycle or all outside it. Indeed appending $a$ adds 1
+to the cycle residues and subtracts 1 from the others,
+so preservation of the sum modulo three forces the
+number on the cycle to be 0 or 3. In the off-cycle situation, if $d$ further steps still leave
+length at most $p-2$, all three states are at least
+$d+3$. They cannot enter the cycle together on one
+step since that would require three copies of 3.
+
+Apply this to $ba^{N-k}b$ for $6\le k\le N$
+with $d=k-6$ further letters $a$. The three images of $k-2,k-1,k$
+are all on the cycle or all at least $k-3$.
+Overlapping triples therefore give either $ib\le2$
+for all $i\ge4$, or $ib\ge\min(i-1,p-1)$ for all
+such $i$. At $k=5$ the three images of $3,4,5$
+also have distinct residues. For the first order,
+when $r\ne0$ this forces $j$ to be on the cycle
+exactly when $4b$ is. Indeed the residues for cycle
+outputs are $f(i)-r$ and for off-cycle outputs
+$1+r-f(i)$. For $i=3$ the choices are $2-r$ and $r-1$, distinct
+if $r\ne0$.
+The same comparison works for the second order. In detail,
+for $i=3,4,5$ the three labels run through all residues.
+If $4b,5b$ are both on the cycle, their two residues leave
+only the cycle choice for $3b$ unless the two choices agree.
+If both are off the cycle the analogous statement holds
+with the off-cycle choice. At $r=0$ the two choices for
+$3b$ agree, so this argument imposes no restriction.
+In that order, if $j\le3$ and the higher images are
+off-cycle, one has either $j=3,r=1$ or $j=2,r=0$
+by (3) and distinctness at $k=5$.
+
+For the first order, $a^pba^{p-1}b$ leaves
+$\{N,p,j\}$. The following table gives the remaining
+exponents, inserting $b$ between successive entries.
+The right column lists successive sets just after
+each such $b$ and before the last descent. Write
+$L_i=\{z:\lambda(z)=i\}$ locally in this table,
+$U=\{(p+1)b,(p-2)b\}$ and
+$S=\{z\ge3:z\equiv0\pmod3\}$.
+All rows finish at 2 by (1). To check the entries,
+use $f(i)=i-1$ and the bounds above. In particular
+$\lambda(N)=2$, $\lambda(p+1)=0$, $\lambda(p)=1$.
+For $r=0$ we have $j=2$ or $j\equiv2$ off the cycle,
+so $f(j)=f(N)=1$. For $r=2$ with $j=0$ the cycle
+outputs give $pb=2$ and $(p-2)b=0$. With $j\ge3$
+we have $j\equiv1$, so $f(j)=0$ and $f(p)=1$.
+For $r=1$ with $j=1$ the cycle outputs give
+$Nb=1$, $pb=2$ and $(p+1)b=0$. For the third row the
+first set is contained in $L_0\cup L_1$, so every
+member is at most $p+1$. In the fifth row only
+members of $L_1$ and $p+1$ occur after the second
+step, and the members of $L_1$ are at most $p$.
+\begin{equation*}
+\begin{array}{c|l|l}
+\text{condition}&\text{exponents}&\text{successive sets or bounds}\\\hline
+r=0&p+1,p-1,0,p-2&
+\{N,p\},\{j,N\},L_1\\
+r=2,\ j=0&2,0,p-1,p&
+\{2,0,p\},\{p,N,2\},\{N,0\}\\
+r=2,\ j\ge3&0,p-1,p-1,p&
+L_0\cup L_1,\{N,p\},\{j,N\}\\
+r=1,\ j=1&0,0,p-2,0,p-1&
+\{1,2,p+1\},\{p+1,p,0\},\{j,p\},\{p+1,2\}\\
+r=1,\ 3\le j<p-1&0,1,p-2,j,p-1&
+S\cup\{p+1\},L_1\cup\{p+1\},\{j,p\},L_0\\
+r=1,\ j=p-1,\ jb=j&1,p-2,p-1,p&
+U\cup\{j\},\{p,N\},\{N,j\}\\
+r=1,\ j=p-1,\ jb=N&1,p-1,p&
+U\cup\{N\},\{N,j\}
+\end{array}
+\end{equation*}
+For example, in the fifth row $pb=p+1$ by the
+lower bound and residue, and $j\equiv0$. From
+$S$ the step $ab$ gives label 1, including from
+3 via 2. From $p+1$ it returns to $p+1$.
+Then $a^{p-2}b$ gives $p$ or $j$.
+From $p$ the descent by $j$ reaches $p-j\ge4$
+with residue 1, and from $j$ it reaches 1.
+Both give label 0 under $b$. In the last two rows
+$U\subseteq L_1$ and $jb\in\{j,N\}$ by the lower
+bound and residue. Each list with the prefix costs at
+most $5p+2$.
+
+\subsection{Deriving the remaining adjacent hypotheses}
+
+For the second order the same prefix leaves
+$\{N,p+1,j\}$. Appending $a^{p+1}ba^{p-1}b$
+leaves $\{N,j\}$ at total cost $4p+3$.
+If $j\ge4$ and $4b\le2$, then $Nb=jb$
+by the equal residues of $N,j$ and the cycle
+output rule. This gives an immediate reset.
+If $j\le3$ and $4b\ge3$, the two possibilities
+above give a reset from $\{N,j\}$ by $ab$ for
+$j=3$ or $b$ for $j=2$, using respectively
+$(p+1)b=p+1$ or $Nb=p+1$.
+If $j\le3$ and $4b\le2$, then $j$ must be
+on the cycle by distinctness at $k=5$.
+For $r=0,1,2$ respectively the following full
+lists reset to 2 by substitution of $ib=(2-i-r)
+\bmod3$ for $i\ge3$:
+\begin{equation*}
+(p,p-2,0,p-2,0,0,p-2),\quad
+(p,p-2,1,p-2,1,1,p-2),\quad
+(p,p-2,2,p-2,0,p).
+\end{equation*}
+
+Thus $j\ge4$ and all images are off-cycle,
+with $ib\equiv i+p+2$. For $r=2$ each step
+from $i\ge4$ raises the state by at least one
+until it reaches $p-1$ or more, and it then
+stays at least $p-1$. Hence $b^{p-1}$ from
+$\{N,j\}$ reaches $p$ by residue, a reset.
+For $r=1$ the lower bound gives $(p+1)b=p+1$
+and $Nb=N$ or $p-1$. The latter would give
+the reset list $(p,p-1,p,0,p-2,p)$, since
+after the prefix the next $a^pbb$ gives
+$\{p-1,p+1\}$ and $a^{p-2}ba^p$ finishes
+at 2. Thus $ib+1\ge i+r$ for $i\ge4$.
+
+Write $h=N-j$. Then $h$ is a positive multiple of three.
+For $h+2\le k\le N$ the descent $a^{N-k}$ from
+$\{N,j\}$ gives $\{k,k-h\}$, including $k-h=2$
+at the lower endpoint. Hence $kb\ne(k-h)b$:
+otherwise this descent and $b$ finish a reset of length
+$5p+6-k\le5p+2$.
+If $h=3$, so $j=p-1$, the following lists
+exclude all possibilities:
+\begin{equation*}
+\begin{array}{c|l}
+4b<p &(p,p-1,p-2,4b-1,p)\\
+4b=p,\ 5b\le p-5 &(p,p-3,p-5,p-3,p)\\
+4b=p,\ 6b\le p-4 &(p,p-1,p+1,p-4,p-4,0)\\
+4b=p,\ 5b=p-2,\ 6b=N &(p-2,p-5,p-2,p-5,p-2,0)
+\end{array}
+\end{equation*}
+In the first row $a^{p-2}$ takes $N,p+1,j$ to $4,3,0$.
+The next $b$ gives $4b,p-1,N$, and the penultimate
+descent takes all three to residue zero. In the second
+the successive $b$-images after the first are
+$\{5b,p-1,p\},\{p,5b\},\{N,p-1\}$.
+In the third, after $a^{p+1}b$ the set is
+$\{N,p\}$, then $\{6b,p\}$ and finally $\{p\}$.
+In the fourth the successive sets are
+$\{N,p,p+1,p-1\},\{7b,p-2,N,p\},
+\{p+1,p\},\{N,p-2\},\{p\}$.
+At $k=5,6$ the pair test excludes $5b=2b=p+1$
+and $6b=3b=p-1$ respectively. Thus if $4b=p$,
+the remaining possibilities are $5b\le p-5$ or $5b=p-2$,
+and $6b\le p-4$ or $6b=N$, by the residue rule.
+Thus $h\ge6$, $j\le p-4$ and $j\ge5$
+by the allowed residues.
+
+For $4\le i\le p+3-j$, $i\equiv1$, write
+$A=ib$, $B=(i-1)b$, $K=p+5-A$.
+The prefix $a^pba^{p-1}ba^{N-i}b$ leaves
+$\{N,A,B\}$ since $ja^{N-i}=0$.
+If $B\ge A$ then $a^{A-1}$ takes all three
+to residue zero and $ba^p$ finishes at 2.
+Thus $B<A$. For $i=4$ this gives $4b\ge j+1$,
+and $4b=p$ would give the reset list
+$(p,p-1,p,p-2,p-4,0)$ through $\{N,p+1\}$,
+then $\{p,j\}$, then $\{p\}$.
+So $4b\le p-3$.
+
+If $A+j\le p+i$, then $Kb<j$. Indeed, if $Kb\ge j$,
+$a^{A-3}b$ takes the shifted triple to
+$\{Kb,j,p+1\}$, and $a^{j-1}$ takes all
+three to residue zero, so $ba^p$ resets
+at cost $4p+2-i+A+j$.
+Here $N$ descends to $K$, $A$ to 3 and $B$ to 2
+since $B<A$ and $B\equiv A-1$. In particular
+$A+j>p+2+r$, since otherwise
+$A+j\le p+i$ and $Kb\ge K+r-1\ge j$.
+Here $K\ge5$ since $A\le p$ by its residue.
+
+Suppose $2j\le p+3$. For every $i\ge4$
+of residue 1 we now have $j+4\le ib\le p$,
+by the last inequality and congruence for
+$i\le p+3-j$, and by the lower bound otherwise.
+Indeed in the former range $ib-j>p+2+r-2j\ge r-1$
+and $ib-j\equiv1$. For $r=0$ the stronger
+$ib+j\ge p+5$ follows by congruence, and for $r=1$
+we have $ib+j\ge p+6$. Thus $ib-j\ge2$ in both
+cases, hence at least 4. In the latter range
+$i\ge p+6-j$ by congruence.
+Take $i=p+3-j$, $C'=(i-2)b$. Then $K\le j$
+and $Kb<j$. The prefix $a^pba^{j-1}b$
+leaves $\{A,B,C'\}$. We distinguish three cases.
+
+\begin{itemize}
+\item If $B+K\ge A+4$, use the shifted triple
+  $\{N,A,B\}$ and apply $a^{A-K}b$.
+\item If $B+K<A+4$ and $C'\ge B+K$, use the triple
+  $\{A,B,C'\}$ and apply $a^{C'-K}b$.
+  In the first case the descended values are $2K-3,K,B+K-A$.
+  In the second they are $A+K-C',1,K$, since $C'-K\ge B$.
+  Apart from $K$, these are 1 or at least 4 of residue 1.
+  Their $b$-images are therefore between $j+4$
+  and $p$ with residue $p$. Since $Kb<j$ has
+  residue $p+1$, the descent by $j-2$ takes
+  all to residue zero. Finish by $ba^p$.
+\item Otherwise $B+K<A+4$ and $C'<B+K$.
+  Set $s=\max(B,C'-2)$. Then $s\equiv j$,
+  $s+4\le A$ since $K\ge5$ and
+  $B+K\equiv A+1$, so $B+K\le A+1$,
+  $B\le A-4$ and $C'\le A-2$. From $\{A,B,C'\}$ the word $a^sb$
+  gives $p,p+1$ and $(A-s)b$ in $[j+4,p]$
+  of residue $p$. The next $a^{p-3}b$ gives
+  a subset of $\{j,p,4b\}$. The descent by $j$
+  gives residue 1 throughout, so $ba^{p-2}$
+  finishes at 2.
+\end{itemize}
+
+The respective upper bounds on the three lengths are
+\begin{equation*}
+3p+2j+1+A-K,\qquad 2p+2j+1+C'-K,\qquad 3p+2j+s-1.
+\end{equation*}
+
+Using $A,s\le p$, $C'\le N$, $K\ge5$ and
+$2j\le p+3$ gives the budget in each case.
+Hence $2j>p+3$.
+
+The remaining case has a large gap $h=N-j$ and a
+large image $4b$. Appendix A shows that the last jump
+of size at least $h$ in the normalized map must overshoot
+a fixed interval. The resulting reset contradicts the
+assumption and completes the direct branch.
+
+\subsection{No cycle state reaches the top in one step}
+
+Let $I_t=\{0,\ldots,t+2\}$. Starting at $H_0=0$, set
+$H_{i+1}=\max_{x\in I_{H_i}}xb-2$ until $H_\nu=p$.
+Write $q_i$ for the exit from $I_{H_i}$, whose uniqueness we prove below. The heights increase strictly. A proper interval closed under both
+letters would give a separating-word failure of length at most
+$H_i+1\le p$ by the dimension argument on that interval.
+Its projection $a^{H_i}$ and the full projection $a^p$
+differ there only by a cycle permutation.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(330,92)
+\put(4,72){$I_{H_i}$}
+\put(4,43){$I_{H_{i+1}}$}
+\put(4,14){$I_{H_\nu}$}
+\put(62,76){\rule{105pt}{.6pt}}
+\put(62,47){\rule{178pt}{.6pt}}
+\put(62,18){\rule{225pt}{.6pt}}
+\put(62,72){\rule{.6pt}{9pt}}
+\put(62,43){\rule{.6pt}{9pt}}
+\put(62,14){\rule{.6pt}{9pt}}
+\put(167,72){\rule{.6pt}{9pt}}
+\put(240,43){\rule{.6pt}{9pt}}
+\put(287,14){\rule{.6pt}{9pt}}
+\put(50,72){$0$}
+\put(50,43){$0$}
+\put(50,14){$0$}
+\put(173,72){$H_i+2$}
+\put(246,43){$H_{i+1}+2$}
+\put(293,14){$N$}
+\put(105,73){$\bullet$}
+\put(103,81){$q_i$}
+\put(109,66){\rule{.5pt}{7pt}}
+\put(109,66){\rule{131pt}{.5pt}}
+\put(172,55){$b$}
+\put(240,57){\rule{.5pt}{9pt}}
+\put(240,53){\makebox(0,0){$\downarrow$}}
+\end{picture}
+\caption{Nested intervals $I_{H_0}=C\subsetneq I_{H_1}\subsetneq\cdots\subsetneq I_{H_\nu}=Q$.
+For $i<\nu$ the unique exit $q_i$ from $I_{H_i}$ jumps to the next right endpoint. The lengths are schematic.}
+\label{fig:intervals}
+\end{figure}
+
+At $t=H_i$, every off-cycle $z\in I_t$ can be exposed by a word
+of length at most $t$ whose whole cycle image is at or below $z$.
+This is vacuous at zero. Given the claim at $t$, choose a word
+reaching a point that jumps to the next peak $v+2$. No word of
+length at most $t$ reaches above $t+2$ from $C$, since the $t$
+exposures in increasing order already use the available dimension.
+Append $ba^{v+2-z}$ for each new $z\in I_v\setminus I_t$.
+The length is at most $v$ and the other images are at most $z$.
+
+For $v<p$ some point must jump out of $I_v$, since otherwise
+this interval is closed. Only $t+3$ can do so. Every other point
+of $I_v$ is reachable in at most $v-1$ steps, so the dimension
+constraint at $v$ forbids its exit. Still assuming $v<p$, every jump from $I_t$
+to outside $I_t$ lands at $v+2$: a lower landing would make $t+3$
+reachable in at most $v-1$ steps: a landing $z$ with
+$t+3\le z<v+2$ costs at most $t+1$ steps, then
+$z-(t+3)$ more reach $t+3$.
+
+At the first peak, every exit lands at $H_1+2$ by the
+preceding rule, and $b$ is injective on $C$ by separation.
+Hence the first exit is unique. At each later proper peak $v$ the only exit is $t+3$,
+even when its destination is the final peak $p+2$.
+
+\proofclaim{Lemma (Unique exception)}{There is exactly one exception to (2), at $H_{\nu-1}+3$.}
+For
+$z\in I_{H_{\nu-1}}$ induct on $z$ using its exposing word followed
+by $b$, of length at most $p$. For higher $z$ except the lowest
+new point, use the last jump to $N$ followed by descent to $z$.
+The exposing word then has length at most $H_{\nu-1}+1+N-z\le p-1$.
+Only one member of the preceding triple can take this jump, and
+all others remain in $I_{H_{\nu-1}}$. The same induction applies.
+In both inductions the two smaller states have prescribed
+output phases. The exposing word and its extension by $b$
+are separating, so the third output phase is forced.
+At least one exception is necessary by synchronization.
+
+\textbf{Block notation.} Write $L_i=H_{i+1}-H_i$,
+$q_0=x$ for the first exit $x$, and $q_i=H_{i-1}+3$ for $i>0$. Put $P_0=\varepsilon$
+and $P_{i+1}=P_i ba^{L_i-1}$.
+
+The exit rule gives
+$q_i b=H_{i+1}+2$ for $i<\nu$, so $xP_i=q_i$.
+Since $|P_i|=H_i$, the word $P_\nu b$ has length $p+1$.
+It is a failure because $P_\nu$ separates
+the phases and reaches the unique defect $q_\nu$. The other
+two inputs to the last $b$ have the other two phases, so
+the exceptional output duplicates one of theirs.
+We first handle $x\ne1$, then the two-block case
+with $x=1$, and finally the longer sequences. In the
+next four subsections write $q_*=q_\nu$.
+
+\subsection{When the first exit is at 0 or 2}
+
+Let $x\ne1$ be the unique cycle state leaving $C$ under $b$.
+We have $CP_i\subseteq I_{H_i}$ by the peak bound. Put $s_i=3P_i$.
+For $i<\nu$ we have $s_i\in I_{H_{i+1}}$, initially because
+$3\le H_1+2$, and subsequently by the definition of the next
+peak and descent. Thus for $i\le \nu-2$ the input $s_i$ lies
+below $q_\nu$. Since 3 and 1 start in the same phase, (2)
+gives $\phi(s_{\nu-1})=\phi(1P_{\nu-1})$.
+
+Suppose $s_{\nu-1}\ne q_\nu$. The same phase equality holds after
+the last block. Neither $s_\nu$ nor $1P_\nu$ can equal $q_\nu=xP_\nu$,
+since $P_\nu$ has length $p$ and separates the cycle phases.
+Consequently $F_{P_\nu b}(3)=F_{P_\nu b}(1)$. Yet $P_\nu b$ is a
+failure. The phase of $q_\nu b$ equals $\sigma(y)$ for some
+$y\ne\phi(q_\nu)$ by the defect property. The other two cycle
+trajectories supply both other input phases, including $y$,
+and obey (2). The tuple test of Section 5.2 applies to any failure of
+length $p+1$, since its length calculation uses only $|w|=p+1$.
+The equality contradicts the exceptional list,
+in which entries at indices 3 and 1 always differ.
+
+Hence $s_{\nu-1}=q_\nu$. Whenever $s_i=q_{i+1}$ with
+$1\le i<\nu$, the preceding $b$ must have reached a state above $H_i+2$.
+Since $s_{i-1}\in I_{H_i}$,
+the unique exit forces $s_{i-1}=q_i$. To see the length
+constraint, note that $q_i b=H_{i+1}+2$ and the descent
+to $q_{i+1}=H_i+3$ takes exactly $L_i-1$ steps.
+Thus $L_{i-1}=L_i$. All blocks have length $d=H_1$.
+
+\subsection{Excluding equal block lengths}
+
+Write $h=d$, $B=ba^{h-1}$, $w=B^\nu b$, $q_*=p-h+3$,
+$J=q_*b$, $T=p-h+2$.
+The exits give $xB=3$, $3b=2h+2$ and, for $\nu\ge3$,
+$(h+3)b=3h+2$. The word $w$ is the failure just used.
+If $h=1$, then $\nu=p\ge3$, $ib=i+1$ for $3\le i<N$,
+and (2) at 3 and 4 gives $1b=0$, $0b=2$, hence $2b=3$.
+The first three outputs of $w=b^{p+1}$ are $N,N-1,Nb$,
+and the fourth is $(Nb)b$.
+The tuple list forces $\lambda(Nb)=0$ and $\lambda((Nb)b)=1$.
+But $Nb\ne N$ and (2) subtracts one from the phase there,
+giving 2 instead.
+
+For $h>1$ and $\nu\ge3$, (2) at 3 gives $1b=2-2h$
+modulo three, distinct from $2-h=\phi(xb)$. Thus $h$ is
+nonzero modulo three. At $h+3$ it gives $\sigma(1-h)=2$.
+For $h\equiv1$, the input 0 has output phase 2 and
+cannot be the exit, which has output phase 1.
+For $h\equiv2$, the analogous input is 2, whose
+output phase 2 differs from the exit phase 0.
+The two possibilities for $(0b,1b,2b)$ are therefore
+$(2,0,h+2)$ for $h\equiv1$ and $(h+2,1,2)$ for $h\equiv2$.
+In the first case $0B=2$, $1B=0$ and the outputs of $w$
+on $0,1,2,3$ are $N,T,J,(Ja^{h-1})b$. The tuple forces
+$\lambda(J)=0$ and the fourth label 1. But $Ja^{h-1}\ne q_*$
+since $J\ne N$, and (2) subtracts one from the phase,
+giving fourth label 2. In the second case $2B=0$, $1B=2$,
+and the outputs are $J,T,N,(Ja^{h-1})b$. Hence
+$\lambda(J)=2$, and $J\ne N$ since otherwise the fourth
+label would also be 2. Thus $J\le p-1$, and (2) preserves
+phase except at $q_*$.
+
+\proofclaim{Claim (Phase 2)}{If $z\le2h+2$, $z\ne h+3$ and $\phi(z)=2$, then $F_w(z)=2$.}
+We have $zb\le2h+2$, so $zB\le h+3$, with equality
+impossible since $\phi(zB)+h\equiv2$ but
+$\phi(h+3)+h\equiv1$. Inductively $zB^i\le ih+2$
+and $\phi(zB^i)+ih\equiv2$ for $1\le i\le \nu$,
+using the peak bound and the same exclusion of $ih+3$.
+The final point is not $q_*$ since $\lambda(q_*)=0$.
+At the earlier stages the input is below $q_*$ by the
+interval bound, so each phase calculation uses (2).
+
+\proofclaim{Claim (Phase 1)}{If $z\le h+2$, $z\ne3$ and $\phi(z)=1$, then $zw=T$.}
+We have $zb\le h+2$ and $zb\ne h+2$ by phase,
+so $zB=1B$.
+
+\noindent\textbf{When $h\ge5$ and $J\le T$.}\enspace  Put $k=p-2h+1$.
+Use
+\begin{equation*}
+a^p w a^{h-1} b a^k w a^p\qquad\text{(length }5p+3-h\text{)}.
+\end{equation*}
+ From $T,N$ the middle part $a^{h-1}ba^k$
+gives $Na^k,Ja^k$ respectively, both of phase 2 and at
+most $2h+1$, hence covered by the first observation.
+From $J$ put $u=Ja^{h-1}$. Then $u\le p-2h+3$ and
+$\lambda(u)=0$, excluding both $p-2h+3$ and $p-3h+3$
+whose labels are 2 and 1. Thus $ub\le p-2h+2$ by the
+exit rule and $uba^k=0$. This also gives final label 2.
+
+\noindent\textbf{When $h\ge8$ and $J>T$.}\enspace Put $d=J-T$, so $2\le d\le h-3$
+and $d\equiv2$. Choose $k=4$ for $d=2$, otherwise 1.
+Use
+\begin{equation*}
+a^p w a^{p-h+k} w a^{d-1}ba^{p-h+d}\qquad\text{(length }5p+2-2h+k+2d\text{)}.
+\end{equation*}
+After the prefix $a^p w a^{p-h+k}$ the images from $J,N$ have
+phase 1, lie at most at $h+2$, and differ from 3 since
+$d\ne k+1$ and $h>k+1$. The image from $T$ is 0.
+Another $w$ therefore leaves $\{T,J\}$. Apply
+$a^{d-1}ba^{p-h+d}$. The two inputs to $b$ are
+$T-d+1$ and $q_*$. The former is below $q_*$ and above
+$p-2h+3$, so its image is at most $T$ and has unchanged
+phase. The latter maps to $J$. Both finish at 2.
+The length is $5p+2-2h+k+2d\le5p+2$.
+
+\noindent\textbf{Small blocks.}\enspace It remains to treat $h=2$ or $h=5$. In the latter
+case $J>T$ and $d=J-T=2$, so $J=p-1$.
+In both cases $4b\ne h+2$, since otherwise
+$a^p w a^{p-2}w a^p$ resets through $\{0,2,4\}$,
+with $4w=0w$. Also $F_w(0B^3)=2$. To see this,
+commute the three blocks past $B^\nu$ to get
+$(0B^3)w=Ja^{h-1}ba^{h-1}ba^{h-1}b$.
+The first descent gives $u\le p-h$ with $\lambda(u)=0$,
+so $u\ne p-2h+3$ and $ub\le T$. Its label 0 sharpens
+this to $ub\le p-h$. The second descent gives a point
+at most $p-2h+1$ with label 1, so its $b$-image is also
+at most $T$. The third descent gives a point below $q_*$
+with label 2, preserved by the final $b$.
+
+The three remaining witnesses are
+\begin{equation*}
+\begin{array}{lll}
+h=2 & a^p w a^{p-4}B^2 w a^p & 5p+2\\
+h=5,\ 7b=0 & a^p w a^{p-5}ba^3 w a^{p-5}ba^2 & 5p-1\\
+h=5,\ 7b=7 & a^p w a^{p-9}B w a^p & 5p-2
+\end{array}
+\end{equation*}
+For $h=2$, phase and the exit bound give $4b=0$ and
+$6b\in\{1,3,6\}$. Thus $B$ sends $0,1,2,3,4,6$ to
+$3,2,0,5,1,\{2,5\}$ respectively. The first word passes through
+$\{1,3,4,6\}$ before $B^2$, then a subset of
+$\{0,2,0B^3\}$, all with final label 2.
+
+For $h=5$ we have $4b\in\{0,4\}$,
+$6b\in\{1,3,6\}$, $7b\in\{0,4,7\}$ and
+$11b\in\{2,5,8,11\}$ by the same bounds.
+The values $6b=3$ and $7b=4$ would send 0 to 12
+by $babb$ and $bbab$ respectively within five steps.
+Likewise $11b=8$ would send 0 to 17 by $ba^4babb$
+within ten steps. These violate the exposure bounds.
+If $7b=0$, the second word passes through $\{4,2,7\}$.
+The step $ba^3$ gives only 0 and 2, since $4a^3=0$.
+After $wa^{p-5}$ the images lie in $\{4,7\}$, and
+$ba^2$ sends both to 2 since $4a^2=0a^2=2$.
+Otherwise $7b=7$, so $7w=0w$. The third word passes through $\{6,8,11\}$,
+then a subset of $\{2,0B^3,0,7\}$ since $0B^2=8$.
+This finishes at 2. Each of the last three words costs
+$5p+2$ or less.
+
+\subsection{Two blocks with first exit at 1}
+
+Any failure of length $p+1$ must hit $N$ from $C$.
+Otherwise appending $a^{p-1}$ gives a non-injective map
+on $C$. Two uses of this map separated by at most two
+rotations reset after an initial $a^p$, within budget.
+\proofclaim{Lemma (Lag bound)}{If the first exit is at 1, then $(xP_i)b<q_i$ for $x\in\{0,2\}$ and $1\le i\le \nu$.}
+For $i=1$ the
+two starting points stay on the cycle under $b$ and $a$.
+Neither can reach $q_1=3$ in the first block, and
+neither can reach 1 since $1P_1=3$ has phase 1 and
+$P_1$ separates. This proves the first step. For the induction
+step, if $(xP_i)b<q_i$ then the next descent leaves $xP_{i+1}$
+in $I_{H_{i-1}}$. This excludes $q_{i+1}$ and the only exit
+from $I_{H_i}$ is $q_{i+1}$. Hence $(xP_{i+1})b\le H_i+2<q_{i+1}$.
+Applying the bound at $i=\nu$, only the trajectory from 1
+can reach $N$ under $P_\nu b$. This word is a failure of
+length $p+1$, so $q_\nu b=N$.
+
+Suppose $3b=N$. Write $h=H_1$, $l=p-h$,
+$q_*=h+3$, $W=ba^{h-1}ba^{l-1}b$. Then $q_*b=N$,
+$1W=N$ and $3b$ and $1b$ have equal phase by (2),
+so $l\equiv0$. Also $h\not\equiv0$ since otherwise
+$q_*$ has phase 1 and obeys (2). Set $u=h\bmod3$.
+For each $u$, the two possibilities for $(0b,2b)$
+and the resulting $(0W,1W,2W)$ are
+\begin{equation*}
+\begin{array}{c|c|c}
+u &(0b,2b)&(0W,1W,2W)\\\hline
+1&(2,0)&(0,N,h+2)\\
+2&(1,2)&(h+2,N,1)\\
+1&(0,2)&(2,N,h+2)\\
+2&(2,1)&(h+2,N,2)
+\end{array}
+\end{equation*}
+The first row gives a reset $a^p W a^p W a^p$ through
+$\{1,2\}$, since $1W=N$ and $2W=h+2$ both have label 2. The second gives $a^p W a^{p-2} W a^p$
+through $\{0,1,4\}$, since $4b\le h+2$ has phase 1
+and differs from $h+2$, giving $4W=0W$.
+
+In the last two rows (2) adds $1-u$ to the phase
+except at $q_*$. From $N,h+2,2$ the word
+$a^{l-1}ba^{h+u-1}$ gives respectively a state of
+phase $1+u$, the state 1, and another state of phase
+$1+u$. For the middle input the first descent lies
+in $I_h$ and differs from 3 by phase, so its $b$-image
+is at most $h+2$ and the second descent reaches the cycle.
+For inputs of phase $1+u$ the three inputs to $b$ in
+$W$ have phases $1+u,1+u,1$, all different from
+$\phi(q_*)=1-u$. Thus the output phase is $2-u$,
+also the phase of $1W$. Use
+\begin{equation*}
+a^p W a^{l-1}ba^{h+u-1} W
+\begin{cases}a^p&u=1,\\ ba^{p-2}&u=2.\end{cases}
+\end{equation*}
+Both lengths are $5p+2$.
+For $u=2$ the extra $b$ produces phase 2 and hence
+a state at most $p$: the two larger states have phases 0 and 1.
+Both words finish at 2 within budget.
+
+\subsection{Two equal blocks with first exit at 0 or 2}
+
+Here $\nu=2$, $p=2h$, $h\ge2$, $B=ba^{h-1}$, $W=B^2b$,
+$q_*=h+3$, $J=q_*b$. As before $1b=2-2h$ modulo three
+and $h\not\equiv0$. The other two cycle images are
+$h+2,2$ in either order. Substitution gives
+\begin{equation*}
+\begin{array}{c|c|c}
+h\bmod3 &(0b,1b,2b)&(0W,1W,2W)\\\hline
+1&(h+2,0,2)&(J,N,2)\\
+1&(2,0,h+2)&(N,h+2,J)\\
+2&(h+2,1,2)&(J,h+2,N)\\
+2&(2,1,h+2)&(2,N,J)
+\end{array}
+\end{equation*}
+The fourth output is $(Ja^{h-1})b$. If $J=N$ it
+equals $N$, which the tuple list rules out in every
+row. The second row requires $\lambda(J)=0$ and fourth
+label 1. But $Ja^{h-1}$ has phase 1 and differs from
+$q_*$, so its $b$-image has phase 0 and label 2.
+All other rows require $\lambda(J)=2$.
+
+For $h=2,4,5$ use the same finite tree check as in the
+direct case, with keys $(h,0b)=(2,2),(2,4),(4,6),
+(5,2),(5,7)$. Fix the first four images by the table
+and $3b=N$. Allow $q_*b<N$ of phase $\phi(N)$ and
+all other images satisfying (2), with the additional
+bound $ib\le h+2$ for $4\le i\le h+2$.
+The keys have prefix equal followed by the two integers
+separated by underscores. The five trees in \texttt{reset\_trees.json} pass the
+singleton and length tests.
+
+Assume now $h\ge6$. The table below gives the words for the surviving rows.
+\begin{equation*}
+\begin{array}{lll}
+\text{Row and condition} & \text{Reset word} & \text{Length}\\
+1,\ J=h+3 & a^p W a^{h+3} W a^p & 9h+5\\
+1,\ J\ne h+3 & a^p W a^h W a^hba^{h-2} & 9h+1\\
+3,\ J\le h+2 & a^p W a^{h-1}baW a^p & 9h+3\\
+3,\ J>h+2 & a^p W a^d W a^eba^{J-2} & 5h+d+2J-2\\
+4 & a^{h-2}ba^h W a^d W a^hba^{h-2} & 8h+d
+\end{array}
+\end{equation*}
+\noindent\textbf{First row.}\enspace Let $d=h+3$
+if $J=h+3$, otherwise $h$. From $J,N,2$ the descent
+$a^d$ gives 0 or a state of phase 1 in $I_h$ other
+than 3. For such a phase-1 state $v$, (2) gives
+$\phi(vb)=0$ and $vb\le h$, so $vB=0$ and
+$vba^{h-2}=2$. Thus $vW=N$ and $0W=J$.
+After $a^p W a^d W$ use $a^p$ if $d=h+3$,
+otherwise $a^hba^{h-2}$, since the descent by $h$
+again gives the same phase-1 condition.
+
+\noindent\textbf{Third and fourth rows.}\enspace Let $d=h+4$ if $J=h+4$,
+otherwise $h+1$. From $J,N$ the descent by $d$
+gives phase 1 in $I_h$ other than 3, so the next
+$B$ gives 2 by (2) and the exit bound.
+
+\noindent\textbf{Fourth row.}\enspace Start with $a^{h-2}ba^h$. The first
+descent reaches at most $h+4$. Only inputs $3,q_*,h+4$
+can have $b$-images above $h+2$, all with phase 1.
+Thus the prefix leaves cycle states or points in $I_h$
+of phase 0. For the latter $vB=0$ and $vW=2$,
+since $vb$ has phase 2 and is at most $h$.
+The next $W$ therefore leaves a subset of $\{2,N,J\}$.
+Apply $a^d W$ to reach $\{J,N\}$, since $2a^d=2$
+and the other two inputs reach 2 under $a^d B$.
+Now $a^hba^{h-2}$ finishes at 2 by the same phase-0 rule.
+
+In these first and last rows the lengths are bounded by
+$9h+5$ and $8h+d$ respectively, both at most $10h+2$.
+
+\noindent\textbf{Third row.}\enspace Here (2) preserves phase. If $J\le h+2$,
+use $a^p W a^{h-1}baW a^p$. The middle
+$a^{h-1}ba$ sends $J$ to 0 via 2, and $h+2,N$ to states
+of phase 2 other than $q_*$ (respectively $N-1,Ja$).
+For such a state the inputs to $b$ in $W$ have phases
+$2,0,1$, avoiding $q_*$ of phase 2, so the final label
+is 2 as for 0. This word has length $9h+3$. If $J>h+2$, then $J\equiv0$ and
+$e=J-h-3\equiv1$. After $a^p W a^d W$ the images
+are $J,h+2$ since $(h+2)a^d=0$ and the other
+two inputs reach 2 under $a^d B$. Apply $a^eba^{J-2}$.
+The inputs to $b$ are $q_*$ and a phase-1 point in $I_h$
+other than 3, so both finish at 2. The length is
+$5h+d+2J-2\le10h+2$
+using $J\le2h-1$ and $d\le h+4$.
+
+The only remaining case has first exit at 1 and $3b<N$.
+Appendix B shows that a sequence of such blocks would
+force a late jump. The state making that jump cannot be
+reached in the time available, yet the earlier blocks give
+a shorter route to it. This contradiction completes the
+indirect branch. The two branches exhaust all second letters.
+$\square$
+
+\section{Attainment and the lower bound}
+
+We use the standard path and the second letter
+\begin{equation*}
+0b=2,\quad 1b=0,\quad ib=i+1\ (2\le i<N),\quad
+Nb=(p+2)\bmod3.
+\end{equation*}
+For this section interchange the names of states 0 and 1.
+Then $a$ sends 0 to 2 and otherwise subtracts one. The letter
+$b$ adds one except at $N$, where it returns to
+$D_0=N\bmod3$. Write $V=b^{p+1}a^p$. Directly,
+$0V=1$ and $1V=2V=2$. Indeed $0b^{p+1}=N-1$,
+$1b^{p+1}=N$, and $2b^{p+1}=D_0$. Consequently
+$a^p V^2$ resets the automaton and has length $5p+2$.
+
+We prove that no shorter word resets it. For a word $w$ write
+$A(w),B(w)$ for its two letter counts. Write $H_x(w)$ for the
+number of transitions $N\to D_0$ made by the trajectory from
+$x$ on reading $w$. We call these returns. The following two
+relations hold:
+\begin{equation*}
+xw + A(w)+H_x(w)\equiv x+B(w)\pmod3,\qquad
+(p+1)H_x(w)\le B(w)+\max(0,x-2).                          \tag{4}
+\end{equation*}
+For the first, $a$ subtracts one modulo three, ordinary $b$ adds
+one and a return preserves the residue. For the second, the
+height $\max(0,x-2)$ can rise by at most one per $b$, never
+rises under $a$, and drops by $p$ at a return. In particular
+$0a=2$ leaves height zero, and $D_0\le2$ has height zero.
+Summing the height changes gives
+$0\le \max(0,xw-2)\le\max(0,x-2)+B(w)-H_x(w)-pH_x(w)$.
+For two
+trajectories that end together,
+\begin{equation*}
+H_x(w)-H_y(w)\equiv x-y\pmod3.                             \tag{5}
+\end{equation*}
+Also every reset word has $A(w)\ge p$. The interval
+$[D_0,N]$ is permuted by $b$, and removing $D_0$ makes $a$
+injective on the remainder with images in the interval. Thus
+at most one member of the current image inside the interval
+is lost per $a$. The interval initially contains at least $p+1$
+states, and a reset leaves at most one of them in the image.
+
+\subsection{The first return}
+
+For $x\le2$ with at least one return, split $w=uvt$ immediately
+after the first return, with $v$ starting at the last visit to
+2 before that return. Thus $xu=2$ and $2v=D_0$. If a parallel
+trajectory from $y$ at the start of $v$ makes no return in $v$,
+then
+\begin{equation*}
+y<2,\qquad yv=N-1+y.                                       \tag{6}
+\end{equation*}
+In fact until the return the tracked trajectory stays above 2
+after leaving it. A parallel trajectory starting at or above 2
+must return no later, by order preservation up to the first
+return. From 0 or 1 the parallel trajectory follows the same
+increments and decrements until the last letter, remaining
+one or two positions behind. On the last letter it advances
+to $N$ or $N-1$.
+
+If $x<y$, $y\ge2$ and the upper trajectory makes no return
+before the two meet, at least $y-2$ letters $a$ are necessary.
+Until the upper trajectory reaches 2 or below, the lower one
+cannot catch it. This follows from the order of the two
+transitions on the path, including $0a=2$.
+
+Here are three consequences used below. In each, the two
+trajectories end together and the first starts at $x\le2$.
+
+\begin{itemize}
+\item With return counts $(1,0)$, at least $p$ letters $a$ are
+  necessary, and at least $y+p-1$ when the second starts at $y$.
+  At the start of the first-return block (6) and (5) force the
+  second state to be 1. It arrives at $N$ after the block and
+  needs at least $p$ letters $a$ to meet the first. Before the
+  block it needed at least $y-1$ to reach 1.
+\item With counts $(2,0)$ at least $2p$ letters $a$ are necessary.
+  This time the second state at the start of the block is 0 and
+  arrives at $N-1$. The remaining counts are $(1,0)$, so the
+  preceding estimate gives $(N-1)+p-1=2p$.
+\item With counts $(2,1)$ and second starting state $N-1$, at least
+  $p$ letters $a$ are necessary. If the second return occurs
+  before the first-return block, apply the $(2,0)$ estimate from
+  its start. If it occurs during the block, use $(1,0)$ after
+  the block. Otherwise the second trajectory reaches 1 at the
+  start of the block by (5) and (6), costing at least
+  $(N-1)-1=p$ letters $a$ before the block.
+
+\end{itemize}
+
+\subsection{Excluding all shorter resets}
+Suppose $|w|\le5p+1$. If none of the three trajectories
+from $0,1,2$ makes a return, (5) for 0 and 1 already rules
+out a reset. More generally the three counts must have distinct
+residues, so at most one can be zero. The first-return
+decomposition below is used only for a trajectory with
+positive count. By (4) and $A(w)\ge p$, each of the
+three starting states 0, 1, 2 has at most three returns. Their
+return counts have distinct residues by (5), so some ordered
+pair has counts $(2,0)$ or $(3,1)$. Indeed 1 and 2 must
+both occur, and the remaining count is 0 or 3. Write $w=uvt$ for the first
+trajectory as above and put $W=vt$.
+
+For $(2,0)$ we have $A(W)\ge2p$ and $B(W)\ge2p+2$.
+For $(3,1)$ we have $B(W)\ge3p+3$ and hence $A(w)\le2p-2$.
+In the first case $B(u)\le5p+1-2p-(2p+2)=p-1$.
+In the second $B(u)\le5p+1-p-(3p+3)=p-2$.
+We claim $A(u)\ge p$.
+
+If $A(u)<p$, then 3 is occupied after $u$. To prove this, trace a
+preimage of 3 backwards through $u$, undoing $a$ by adding one
+and $b$ by subtracting one. The preimage never exceeds
+$3+A(u)\le N$. It stays at or above the tracked trajectory
+from $x$ at every stage, since it starts above $xu=2$ and the
+tracked trajectory made no return. More explicitly, undoing
+$a$ from a state $z$ at least as high as the tracked output
+gives $z+1$ at least as high as the tracked input. For $b$
+the tracked input was one less than its output. Thus the
+backward path is valid, including at the bottom of the path.
+
+Now start $W$ at 3. This trajectory must return during $v$,
+by (6). By (5) its total return count in $W$ is congruent
+to $H_2(W)+1$ modulo three. In the $(2,0)$ case it therefore
+has at least three returns, requiring $B(W)\ge3p+2$ by (4).
+But $A(W)\ge2p$ leaves at most $3p+1$ letters $b$. In the
+$(3,1)$ case it has exactly one return, since four would require
+$4p+3$ letters $b$ and $A(w)\ge p$. After $v$ the two counts
+remaining are $(2,0)$, forcing $A(t)\ge2p$. This contradicts
+$A(w)\le2p-2$. The claim follows.
+
+For $(2,0)$ the prefix cost now gives
+$|w|\ge p+2p+2p+2=5p+2$. For $(3,1)$, if the second
+trajectory has already returned by the end of $v$, the remaining
+counts are $(2,0)$, again impossible. Otherwise the second
+trajectory starts $v$ at 0 by (5) and (6), and ends it at
+$N-1$. The remaining counts $(2,1)$ require $A(t)\ge p$.
+Together with $A(u)\ge p$ this contradicts $A(w)\le2p-2$.
+This proves the lower bound. $\square$
+
+Together with Sections 3--5, this completes
+the proof of the main theorem.
+
+\section{The effect of states outside the sink component}
+
+The sharp binary bound determines a second extremal function. For
+a synchronizing binary automaton as above let $S$ be the set of
+states reachable from $C$. It is closed under both letters, and
+every state of $S$ returns to $C$ under a power of $a$. Hence $S$
+is the unique sink strongly connected component. Set
+\begin{equation*}
+m=|S|,\qquad D=\max_{x\in Q}\min\{j\ge 0:xa^j\in S\}.
+\end{equation*}
+Every path to $S$ under $a$ visits distinct states before entry.
+In particular $D\le n-m$.
+
+\textbf{Theorem 2.} Fix $n\ge m\ge6$. If $n=m$ take $D=0$.
+Otherwise choose any $1\le D\le n-m$. The maximum reset threshold
+among the automata with these parameters is
+\begin{equation*}
+5m-13+D.
+\end{equation*}
+In particular the maximum at fixed $m$ is $n+4m-13$. For $n\ge7$
+the maximum among automata that are not strongly connected is
+$5n-17$.
+
+\textbf{Proof.} The restriction to $S$ is synchronizing, since any
+reset word for $Q$ also resets $S$. The restriction of $a$ has
+the same unique three-cycle. Apply $a^D$ to bring all states into
+$S$ and then use a reset word for the restriction. This gives the
+claimed upper bound.
+
+For equality, take the attaining pair on $m$ states in the
+standard path coordinates. Its second letter is
+\begin{equation*}
+0b=2,\qquad 1b=0,\qquad ib=i+1\quad(2\le i<m-1),
+\qquad (m-1)b=(5-(m\bmod 3))\bmod 3.
+\end{equation*}
+The cycle reaches $2$, and successive applications of $b$ reach
+every state from $2$ through $m-1$. Thus the base is strongly
+connected. The image of $a$ omits only $m-1$, and the image of $b$
+contains all states except possibly $1$.
+
+Attach states $z_1,\ldots,z_D$ when $D>0$. Set
+\begin{equation*}
+z_1a=m-1,\qquad z_1b=1,\qquad
+z_ja=z_jb=z_{j-1}\quad(2\le j\le D).
+\end{equation*}
+Write $Q_j=S\cup\{z_1,\ldots,z_j\}$. For either letter $\alpha$ and
+every $1\le j\le D$ we have $Q_j\alpha=Q_{j-1}$.
+Indeed the first added state fills any missing image in $S$, and
+the remaining states cover the preceding added states. Therefore
+\textbf{every} word of length $D$ sends $Q_D$ onto $S$. No shorter
+word can reset it. After those $D$ letters, the remaining suffix
+must reset the entire base. This gives exactly $5m-13+D$.
+
+If $n>m+D$, add $n-m-D$ copies of $z_D$, each having the same
+two outgoing transitions as $z_D$. These states contribute no
+new image after the first letter. They leave the threshold and
+$D$ unchanged. The sink still has size $m$ and the new states
+all enter it under $a$. When $D=0$, $n=m$ and no attachment is needed.
+
+Maximizing over $D$ gives $n+4m-13$. For a proper sink with
+$m\ge6$ this is largest at $m=n-1$. If $m\le5$, the distance
+bound on the restriction gives at most $5m-11$ there. Thus
+the full threshold is at most $n+4m-11\le n+9\le5n-17$
+for $n\ge7$. This proves the final assertion. $\square$
+
+\textbf{Consequence.} If a binary automaton in this class has threshold
+at least $5n-13-k$ and $m\ge6$, it has at most $\lfloor k/4\rfloor$
+states outside the sink. This follows from the sharp deficit
+$4(n-m)$ at fixed sink size. In particular for $n\ge7$ every
+automaton within three steps of the maximum is strongly connected.
+
+\subsection{Small sink sizes}
+
+For $m=3,4,5$ the corresponding values are $4+D$, $8+D$ and
+$14+D$. The base maximum is the largest shortest reset length on
+the $m$-state restriction before attachment. The formula
+$5m-13$ applies only for $m\ge6$. For instance at $m=4$
+the level estimate gives the upper bound 9, while the exact
+maximum is 8. These small cases use exhaustive enumeration
+of the restriction. Label the cycle first and order the remaining states
+by nondecreasing distance to the cycle. Each off-cycle state
+then has a smaller parent label. Enumerate every such first map
+and every second map. Breadth-first search on subsets gives the
+minimum reset length for each synchronizing pair. The number of pairs is $m^m\prod_{i=3}^{m-1}i$. Start the search
+at the full set, visit each new image under either letter once,
+and stop at the first singleton. If none is reached, discard the
+pair. The following attaining examples are strongly connected and each letter misses
+at most one state. When $D>0$, for each letter send $z_1$ to its missing
+state, or to any base state if the letter is onto. This gives
+$Q_j\alpha=Q_{j-1}$ as before.
+
+\begin{center}\begin{tabular}{@{}r r r l l@{}}\toprule
+$m$ & Pairs checked & Base maximum & $a$ & $b$\\
+\midrule
+3 & 27 & 4 & 1,2,0 & 0,1,0\\
+4 & 768 & 8 & 1,2,0,0 & 0,3,1,2\\
+5 & 37,500 & 14 & 1,2,0,0,3 & 0,3,1,4,1\\
+\bottomrule\end{tabular}\end{center}
+
+\section{Proof artifacts}
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Claim & Lean declaration \\ \midrule
+Level bound for two letters & \texttt{ThreeCycle.Cycle.levelBound} \\
+Maximum & \texttt{ThreeCycle.maximum} \\
+Attainment criterion & \texttt{ThreeCycle.extremal\_iff} \\
+Full-path upper bound & \texttt{Paper.fullTail} \\
+Direct and indirect branches & \texttt{Paper.direct}, \texttt{Paper.indirect} \\
+Lower bound & \texttt{Cluster.familyLower}, \texttt{Audit.sharp} \\
+Sink upper bound & \texttt{Paper.sinkUpper} \\
+Path attachment & \texttt{Paper.sharpPadding} \\
+\bottomrule\end{tabular}
+\end{center}
+
+The finite checks in Section 5 cover seven exceptional tables,
+174 direct trees and five equal-block trees. The 179 trees
+have 678 leaves in total. The separate subset search in
+Section 7.1 covers 27, 768 and 37,500 labeled pairs.
+The trees are supplied in the accompanying JSON file. Each key gives the size parameter and the fixed
+initial images. A node $[i,v,L,R]$ tests $ib=v$, taking
+$L$ for equality and $R$ otherwise. A leaf $[t,w]$
+gives the target and the exponent list. The verification
+rule in Section 5 can be applied directly to these data.
+The Lean sources provide an independent formalization.
+
+The finite checks require only Python 3 with assertions enabled.
+For the optional formal verification see [7]. Use Lean 4.19.0
+with its bundled Init and Std. From the full package root run
+
+\begin{verbatim}
+python3 research/verify_paper.py
+python3 research/small_sinks.py
+python3 research/check_direct.py
+\end{verbatim}
+
+The first command builds 105 modules with warnings treated as
+errors and replays the proof in a fresh kernel environment.
+The other two commands reproduce the subset search and
+certificate checks, respectively.
+
+\subsection*{AI use}
+AI tools assisted with proof search, drafting and revising Lean
+formalizations, and editing the exposition. Lean 4.19.0 checks the
+main theorems listed above. Separate Python 3 programs check the
+finite certificates and enumerate the small cases.
+
+\appendix
+\section{Why the last large jump overshoots}
+
+We use the conclusions of Section 5.10. In particular
+$1b=p$, $2b=p+1$, $j=3b$, $2j>p+3$ and
+$4b\ge j+1$. Put $t=1-(p\bmod3)$ and $\beta(i)=ib+t$.
+The gap $h=N-j$ is divisible by three,
+$h\ge6$, and $j-h>1$. The normalized map $\beta$ satisfies
+$i\le \beta(i)\le N+1$ for $i\ge4$ and $\beta(i)\equiv i$.
+Since $j\equiv p+2$, the inequality $j-h>1$ implies
+$j+1+t\ge h+4$ for both allowed residues of $p$.
+Thus $\beta(4)\ge4+h$. We also use the pair test from
+Section 5.10, $kb\ne(k-h)b$ for $h+3\le k\le N$.
+
+The prefix used below takes the full set to $\{N,N-1,j\}$
+before the final descent. The gap $h$ thus produces two
+outer inputs of equal residue with a third input one residue
+behind. The first test compares their heights.
+
+For $h+3\le k\le N$, applying $a^pba^{p-1}ba^{N-k}$
+to the full set gives precisely $k,k-1,k-h$. After another
+$b$ call the outputs $X,Y,Z$ respectively. Then
+$X\equiv Z\equiv Y+1$ modulo three. If
+$M=\max(X,Z)\le Y$, the descent $a^{M-1}$ takes all three
+to states congruent to zero modulo three. For $X,Z$ this
+follows from (1) and the common residue, and for $Y$ from
+$Y>M$ and $Y+1\equiv M$. The word $ba^p$ sends every such
+state to 2. The length is $4p+4-k+M\le5p+2$.
+Consequently
+\begin{equation*}
+\beta(k-1)<\max(\beta(k),\beta(k-h)).                                    \tag{8}
+\end{equation*}
+The same test applies after an additional $a^db$ if the three
+intermediate states before that $b$ are still on the path,
+the two outer outputs have equal residues one more than
+the middle, and $d+5\le k$. Indeed the length then increases
+by $d+1$. The resulting length is at most
+$4p+5-k+M+d\le5p+7-k+d\le5p+2$.
+
+Choose the largest $a_0\ge4$ with $\beta(a_0)\ge a_0+h$.
+
+\proofclaim{Lemma (Overshoot)}{The map $\beta$ fixes $[a_0+h,N]$ and $\beta(a_0)>a_0+h$.}
+For $i>a_0$ we have $\beta(i)\le i+h-3$ by congruence.
+If $a_0+h>N$, then $a_0+h=N+1$ and $\beta(a_0)=N+1$.
+Here $a_0=j+1\ge h+3$, so (8) applies at $a_0+1$.
+It is impossible since neither
+outer value exceeds $N+1$. Thus $a_0+h\le N$.
+
+Suppose $i\ge a_0+h$ is the largest point with $\beta(i)\ne i$.
+Then $\beta(i)\ge i+3$, so $i<N$. At $k=i+1$ the first outer
+value is $i+1$, and the second is at most $i-2$ since
+$i+1-h>a_0$. This contradicts (8). Hence $\beta$ fixes
+$[a_0+h,N]$. Finally $b(a_0+h)\ne b(a_0)$, so
+$\beta(a_0)>a_0+h$ as required.
+
+Write the excess of the jump as $\Delta$. Put
+$k=a_0+h$, $\beta(a_0)=k+\Delta$ and $\beta(k-1)=k-1+v$. Then
+$\Delta>0$ is a multiple of three, and $v$ is a multiple of three
+in $[0,\Delta]$. The upper bound on $v$ follows from the
+inequality $\beta(k-1)<\max(\beta(k),\beta(k-h))$.
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(320,77)
+\put(18,24){\rule{283pt}{0.5pt}}
+\put(30,20){\rule{0.5pt}{8pt}}
+\put(143,20){\rule{0.5pt}{8pt}}
+\put(222,20){\rule{0.5pt}{8pt}}
+\put(289,20){\rule{0.5pt}{8pt}}
+\put(30,10){\makebox(0,0){$a_0$}}
+\put(143,10){\makebox(0,0){$k=a_0+h$}}
+\put(222,10){\makebox(0,0){$k+\Delta$}}
+\put(289,10){\makebox(0,0){$N$}}
+\put(30,29){\rule{0.5pt}{29pt}}
+\put(30,58){\rule{192pt}{0.5pt}}
+\put(222,35){\rule{0.5pt}{23pt}}
+\put(222,30){\makebox(0,0){$\downarrow$}}
+\put(126,68){\makebox(0,0){$\beta(a_0)=k+\Delta$}}
+\put(143,39){\rule{146pt}{0.5pt}}
+\put(143,36){\rule{0.5pt}{6pt}}
+\put(289,36){\rule{0.5pt}{6pt}}
+\put(173,48){\makebox(0,0){$\beta(i)=i$}}
+\end{picture}
+\caption{The last large jump of the normalized map. The bracket marks the fixed interval $[k,N]$. The arrow shows an interior landing. The bound $k+\Delta\le N+t$ also allows $N+1$ when $t=1$.}
+\label{fig:jump}
+\end{figure}
+
+For $v=0$, put
+$d=h-1-t$. The three inputs $k,k-1,a_0$ go under $ba^d$
+to $a_0+1,a_0,a_0+\Delta+1$. Applying $b$ again leaves the middle
+output strictly larger than both others by the short-jump bounds,
+contrary to the same test for $ba^db$. Indeed the two
+outer points exceed $a_0$, so their normalized images
+are at most $k-2$ and $k+\Delta-2$, respectively, while
+$\beta(a_0)=k+\Delta$. The descent length satisfies $d+5\le k$
+because $a_0\ge4$.
+
+For $v>0$, put $d=1-t$, $e=h+v-2-t$ and $M=k+\Delta-v-2-t$.
+Use the word
+\begin{equation*}
+a^p b a^{p-1} b a^{N-k} b a^d b a^e b a^{M-1} b a^p.
+\end{equation*}
+After the first two occurrences of $b$ the image is
+$\{N,N-1,j\}$. The next descent gives $k,k-1,a_0$.
+After $ba^d$ they are $k-1,k+v-2,k+\Delta-1$.
+The last two lie in the fixed interval of $\beta$, so the
+following $ba^e$ gives $a_0+1,a_0,a_0+\Delta-v+1$.
+The next $b$ sends the middle point to $Z=b(a_0)>M$.
+For an outer input $i$ the short-jump bound gives
+$ib\le i+h-3-t\le k+\Delta-v-2-t=M$.
+Both outer inputs are congruent to $a_0+1$, so their
+images have residue $M$ modulo three. Since $Z+1\equiv M\pmod{3}$,
+all three reach residue zero under $a^{M-1}$ by (1). Their
+images under $ba^p$ are therefore all 2. This explains the
+role of the last large jump in the construction. The length
+is $4p+6-k+d+e+M=4p+3+h+\Delta-3t\le5p+2$,
+since $a_0+h+\Delta\le N+t$ and $a_0\ge4$.
+This contradicts the supposition in the direct case.
+
+\section{The longer sequence of exits at 1}
+
+We continue from Section 5.14 with $q_0=1$, $3b<N$ and
+$\nu\ge3$. We use the peak bounds of Section 5.11 and the
+lag bound of Section 5.14. We first restrict the phase
+action and the length of the final block. The same time
+bound then forces a late jump and excludes it.
+
+\subsection{Phase constraints along the successive jumps}
+
+Assume the first exit is at 1 and $3b<N$, so the sequence
+has $\nu\ge3$ blocks.
+
+\proofclaim{Lemma (Block residues)}{The block count is even, $L_0\not\equiv0$, and every odd-indexed length is divisible by three.}
+Write $\sigma(z)=t+\epsilon z$ modulo
+three, where $\epsilon\in\{-1,+1\}$. Every point $q_i$ with
+$i<\nu$ obeys (2). In particular $q_0=1$ and $q_1=3$
+have equal phase, so their images $H_1+2,H_2+2$ have equal
+phase. Hence $L_1\equiv0$. For $1\le i<\nu$ the exit equation is
+\begin{equation*}
+2-H_{i+1}\equiv t+\epsilon(1-H_{i-1})\pmod3.
+\end{equation*}
+Subtracting consecutive equations, including the equation for $q_0$, gives
+$L_{i+2}\equiv\epsilon L_i$ for $0\le i\le \nu-3$.
+Every odd-indexed length is therefore divisible by three.
+The points $q_{\nu-1}$ and $q_\nu$ both map to $N$. If they had
+equal phase, (2) at the former would imply (2) at the latter,
+contradicting the unique exception. Thus $L_{\nu-2}$ is nonzero
+modulo three. This proves that $\nu$ is even, $L_0$ is nonzero
+modulo three, and $\ell=L_{\nu-1}\ge3$ is divisible by three.
+
+Let $w=P_\nu b$. The trajectory from 1 runs through the exits,
+so $1w=N$. For $x=0,2$, the trajectory at $P_i$ for $i<\nu$
+cannot be at the exceptional point $q_\nu$. Indeed $P_i b$
+has length at most $p$, and applying $b$ to a separating
+triple containing the exception would destroy separation.
+The other two states obey (2), so the exceptional output
+duplicates one of their phases. Through the first $\nu$ blocks,
+the phase difference from the trajectory starting at 1 is
+therefore multiplied by $\epsilon$ at each $b$ and unchanged
+by each descent. In particular
+\begin{equation*}
+\phi(xP_\nu)-\phi(q_\nu)\equiv \phi(x)-1\pmod3.
+\end{equation*}
+For $x=0,2$ this is nonzero, so the final $b$ also acts by
+the ordinary phase rule. Since $\phi(q_\nu)+p\equiv1$
+we obtain
+\begin{equation*}
+F_w(1)=2,\qquad F_w(x)\equiv \sigma(\phi(q_\nu))+p+
+\epsilon(x-1)\pmod3\quad(x=0,2).
+\end{equation*}
+For slope 1 this simplifies to $F_w(x)\equiv x+1-H_1$,
+using $t=1-H_1$ and $\phi(q_\nu)+p\equiv1$.
+
+If $\epsilon=-1$, the two ordinary projected values satisfy
+$F_w(2)=F_w(0)+1$ modulo three. The seven tuples above
+with $F_w(1)=2$ then force $F_w(0)=2$ and $F_w(2)=0$.
+The same computation gives $F_w(4)=2$, as follows.
+
+First, for $i\le \nu-2$, once $4P_i\in I_{H_{i+1}}$, this
+bound propagates to $4P_{i+1}\in I_{H_{i+2}}$ by the definition
+of the next peak. If $H_1\ge2$, it holds at $i=0$.
+If $H_1=1$, then $4=q_2$ and $4P_1=H_3+2$.
+Here $L_2\equiv-1$, so $H_3+2$ is not $q_3=H_2+3$.
+It cannot exit $I_{H_3}$, whence $4P_2\in I_{H_3}$.
+Neither of the first two positions is $q_\nu$, since $\nu\ge4$.
+Thus in either case the trajectory avoids $q_\nu$ through
+$P_{\nu-2}$. At the next block it can reach $q_\nu$ only by
+jumping from $q_{\nu-1}$ to $N$ and descending by
+$L_{\nu-2}-1$. That would require $L_{\nu-2}=L_{\nu-1}$,
+contrary to their residues. Hence the phase computation
+applies to 4, whose phase is zero, just as for 0.
+
+Now $0w,2w\le H_{\nu-1}+2\le p-1$ by the lag bound.
+Applying $a^{p-2}$ to the three outputs of $w$ gives
+$0,4,1$ respectively. All three have projected value 2
+under $w$. Thus $a^pwa^{p-2}wa^p$ resets in $5p$ steps,
+a contradiction. The slope must be 1.
+
+Write $u=H_1\bmod3$. The ordinary values are now
+$F_w(0)=1-u$, $F_w(2)=-u$ modulo three.
+The first application of $wa^{p+2}$ to the cycle leaves
+the two states $1$ and $1+u$ modulo three. Indeed
+the three outputs are $-u,1,2-u$. For $u=1$ the first is 2
+and the third is 1. For $u=2$ the first is 1 and the third is 0.
+Both have
+projected value 2 under $w$, with $1w=N$ and the other
+image at most $H_{\nu-1}+2$. For $2\le d\le\ell$ the word
+\begin{equation*}
+a^pwa^{p+2}wa^{p-d}
+\end{equation*}
+therefore leaves $d+2$ and $\phi(d+2)$. Its length is
+$5p+4-d$, so these two states cannot be merged by a word
+of length at most $d-2$. This is the pair obstruction used
+to constrain the first peaks.
+
+\subsection{The length of the final block}
+
+Continue under the first-exit hypotheses $1b=H_1+2$ and
+$3b<N$, with slope 1. We will prove the length restrictions
+used in the late-jump argument. Write $z_*=q_\nu$, $u=H_1\bmod3$,
+and $\ell=L_{\nu-1}$. We have $u\in\{1,2\}$ and $\ell\equiv0$.
+The ordinary phase action is addition of $1-u$.
+
+Call a state safe if its trajectory under the prefixes $P_i$
+avoids $z_*$ for $i<\nu$. A state of phase $1+u$ that avoids
+$z_*$ through $P_{\nu-3}$ is safe. Indeed, up to a first
+encounter the phase difference from $q_i$ is $u$. But
+$\phi(q_i)+p=1+u$ for $i=\nu-2,\nu-1$ by the last
+three block residues $0,u,0$, whereas
+$\phi(z_*)+p=1$. Thus an encounter at either index would
+require $2u=0$ modulo three. For any such safe state $z$,
+the ordinary phase computation gives $F_w(z)=2$. The last
+application of $b$ is ordinary as well, since $zP_\nu$ differs
+in phase from $q_\nu$.
+
+A state $z\in I_{H_3}$ of phase $1+u$ is safe. The only exit
+from $I_{H_3}$ is $q_3$, of phase $1-u$, so
+$zP_1\in I_{H_3}$. Inductively $zP_i\in I_{H_{i+2}}$ for
+$1\le i\le \nu-3$. This proves the required avoidance.
+We also use a time bound. Let $R(z)$ be the least length of
+a word reaching $z$ from some cycle state. Then $R(z_*)\ge p$:
+otherwise applying $b$ to a separating triple containing
+$z_*$ would give a failure of length at most $p$.
+Consequently $R(z)+H_{\nu-3}<p$ suffices for safety when
+$\phi(z)=1+u$.
+
+Put $S=a^{\ell-1}b$ and $M_x=xwS$ for $x\in C$.
+Then $M_1=N$, since $1w=N$ and $Na^{\ell-1}=z_*$.
+For $x=0,2$ we have $xw\le H_{\nu-1}+2$, and the descent
+puts $xwa^{\ell-1}$ in $I_{H_{\nu-1}}$. Its image under $b$
+is at most $H_{\nu-1}+2$ or is $N$ via the last exit. The
+input to this $b$ is ordinary, so
+\begin{equation*}
+\phi(M_x)+p\equiv F_w(x)-u\equiv x+1-2u.
+\end{equation*}
+
+\proofclaim{Claim (Reset test)}{Suppose
+$\ell+1-u\le y\le p$, $y+u\equiv1$, and $y+2$ is safe.
+If $M_0,M_2$ are each either $N$ or at most $p-y+2$,
+then $a^pwSa^{p-y}w$ has every output of projected label 2,
+where the projected label of a state $z$ is $\phi(z)+p$.}
+The top goes to $y+2$, of phase $1+u$, and the
+other outputs reach $1$ or $1+u$, both sent to projected
+label 2 by $w$. The word so far has length
+$3p+2+\ell-y\le3p+1+u$. For $u=1$ append $a^p$.
+For $u=2$ append $ba^{p-2}$: the input has projected
+label 2 so is not $z_*$, and its next image has label 1,
+hence is at most $p$. Both completions are within budget.
+This proves the test by contradiction.
+
+Taking $y=\ell+1-u$ shows $H_3<\ell$. Otherwise
+$y\le H_3$, so the state is safe, and
+$p-y\ge H_{\nu-1}$, meeting the output condition.
+
+\subsection{The first two peaks}
+
+For $i+1<\nu$ put $X=H_{i+1}+2$ and suppose $L_i\ge3$.
+Since $L_i\ge3$, $X>q_{i+1}$, and since $i+1<\nu$,
+$X\le H_{\nu-1}+2<z_*$. The exit rule gives $Xb\le X$,
+and (2) applies. If $Xb>H_i+2$, then $Xb\ge X-1$.
+In fact $X$ can be reached in at most $H_i+1$ steps.
+If $Xb\le X-2$, following this with
+$b a^{Xb-(H_i+3)} b$ reaches $H_{i+2}+2$ in at most
+$H_i+1+2+Xb-H_i-3=Xb$ steps, at most $H_{i+1}$.
+This contradicts the exposure constraint at $H_{i+1}$.
+The phase rule now forces $u=1$ and $Xb=X$,
+since $X-1$ would require a phase increase of 1 and
+$1-u$ is either 0 or $-1$.
+
+Apply this to $X=H_2+2$ since $L_1\ge3$. If $Xb\le H_1+2$,
+then $X$ and its cycle mate merge under $ba^{H_1}$
+by (1) and (2). This contradicts the pair obstruction for
+$d=H_2$, since $H_2<\ell$ and $H_1+1\le H_2-2$.
+Thus $u=1$, $(H_2+2)b=H_2+2$, and $b$ preserves phase
+except at $z_*$. In particular $0b=0,2b=2$.
+
+If $H_1=1$ then $1b=3$ and $3b=H_2+2$. The word $bb$
+merges $H_2+2$ with its cycle mate 1, again impossible.
+Thus $H_1\ge4$. Applying the peak claim to $H_1+2$
+shows that it maps to 1: a fixed point there would
+merge with 1 under $b$ alone.
+
+\subsection{Locating the final length}
+
+Write $J=H_{\nu-1}$. We first exclude $J<\ell$.
+For $x=0,2$ the lag inequality gives $(xP_{\nu-1})b\le J+2$,
+so $xP_\nu$ is on the cycle. Its phase is $x-p$, since
+$F_w(x)=x$ and the phase rule is ordinary there. Thus
+$xw=(x-p)b$, with the input taken modulo three.
+
+If $s=p\bmod3$ is positive, apply $a^pwSa^sw$.
+The top becomes $N-s$ before the second $w$. This point
+has phase 2 and can be reached in $J+1+s$ steps by taking
+the last peak and descending. Since
+$H_{\nu-3}+4\le J<\ell$, it is safe. For the other two inputs
+$M_x\le H_1+2$ since $xw$ is at most $H_1+2$ and the
+descent in $S$ reaches the cycle. The state $M_0a^s$
+has phase 2 and lies in $I_{H_3}$, hence is safe.
+For $x=2$, if $s=1$ then $2w=H_1+2$ and its descent
+in $S$ reaches 0, while if $s=2$ then $2w=0$ and the
+descent reaches 2. Thus $M_2a^s=1$. All labels after
+the second $w$ are 2, so appending $a^p$ resets within
+$3p+2+\ell+s+p\le5p+2$.
+
+If $s=0$, use $a^pwa wS$. The first $wa$ sends
+$0,1,2$ to $1,N-1,0$. The point $N-1$ has phase zero
+and is reachable in $J+2$ letters. Here $J$ and $\ell$
+are multiples of three, so $J<\ell$ gives $J+2+J<p$.
+Thus its prefixes through $P_{\nu-1}$ avoid $z_*$.
+Hence $F_w(N-1)=0$. After the second $w$ the outputs are
+$N$ or have projected label zero. The block $S$ sends
+$N$ to itself. For the others the descent reaches a
+state of projected label 2 in $I_J$, which is ordinary,
+so the final $b$ preserves that label. Appending $a^p$
+gives a reset of length $4p+3+\ell\le5p+2$.
+This proves $\ell\le J$.
+
+Now take $y=\ell$ in the reset test. If $H_{\nu-3}<\ell$,
+then $R(\ell+2)\le J$ and $J+H_{\nu-3}<p$, giving safety.
+The output condition holds because $p-\ell=J$.
+Thus
+\begin{equation*}
+H_3<\ell\le H_{\nu-3},\qquad \nu\ge8.
+\end{equation*}
+Indeed $H_3<H_{\nu-3}$ implies $\nu>6$, and $\nu$ is even.
+
+\subsection{Two short trajectories}
+
+The last two blocks before the final block have lengths
+$L_{\nu-3}\ge3$ and $L_{\nu-2}\ge1$, so $J-H_{\nu-3}\ge4$.
+We need the sharper bounds
+\begin{equation*}
+M_0,M_2\le J-1.                                               \tag{9}
+\end{equation*}
+For $0\le i,j<\nu$ and $z\in I_{H_i}$, the block $ba^{L_j-1}$
+leaves it in $I_{H_{i+1}}$. Equality with the exit $q_{i+1}$
+requires $z=q_i$ and $L_j=L_i$: the only way to go above
+$H_i+2$ is the jump to $H_{i+1}+2$. We will call this the
+exit test.
+
+Since $0b=0$, $2b=2$ and the lengths alternate between
+residues 1 and 0, the first two descents have exponents
+$L_0-1\equiv0$ and $L_1-1\equiv2$ modulo three.
+Thus $0P_2=2$ and $2P_2=1$. The next two blocks have the same residues and act on 2
+in the same way, so $0P_4=1\in C$.
+Applying one peak bound per further block gives
+$xP_{i+2}\in I_{H_i}$ for $x=0,2$, and
+$0P_{i+4}\in I_{H_i}$ whenever these indices are defined.
+If $xP_{i+2}=q_i$ with $i\ge1$, the exit test applied backwards forces
+$L_{j+2}=L_j$ for every $0\le j<i$. In particular
+$L_j=L_{j\bmod2}$ for $0\le j\le i+1$.
+Indeed the last step into $q_i$ comes from $q_{i-1}$
+and uses $L_{i+1}=L_{i-1}$, and the same argument
+continues down to $q_0$.
+
+For 0, the four-block bound gives $0P_\nu\in I_{H_{\nu-4}}$,
+so $0w\in I_{H_{\nu-3}}$ and $M_0\in I_{H_{\nu-2}}$.
+For 2, the two-block bound puts $2P_\nu$ in $I_{H_{\nu-2}}$,
+but not at $q_{\nu-2}$: otherwise $L_{\nu-1}=L_1$,
+contradicting $\ell>H_3$. Thus $2w\in I_{H_{\nu-2}}$.
+After $a^{\ell-1}$ the projected label of this point
+is 1. The exit $q_{\nu-2}$ has label 2, since
+$\phi(q_{\nu-2})+p=1-H_{\nu-3}+p\equiv2$.
+Therefore $M_2\in I_{H_{\nu-2}}$ as well.
+
+Both $M_0,M_2$ have projected labels 2 and 1 respectively,
+whereas the labels of $J,J+1$ are 1 and 0, and that of
+$J+2$ is 2. If $L_{\nu-2}\ge4$, (9) follows at once.
+Otherwise $L_{\nu-2}=1$, so the bound $H_{\nu-2}+2=J+1$
+already suffices for $M_0$. For 2, $2P_{\nu-1}$ is in
+$I_{H_{\nu-3}}$ and cannot equal $q_{\nu-3}$, since this
+would force $L_{\nu-2}=L_0\ge4$. Thus $2P_\nu$ stays in
+$I_{H_{\nu-3}}$. The exit $q_{\nu-3}$ has projected label
+0, since $p-H_{\nu-4}\equiv2$. The point $2P_\nu$ has
+label 2 by the phase rule, and after $wa^{\ell-1}$ the
+point from 2 has label 1. Neither uses $q_{\nu-3}$, so
+$M_2\in I_{H_{\nu-3}}$, proving (9).
+
+\subsection{A forced visit and a bound on all block lengths}
+
+For $y=\ell,\ell+3$ the point $y+2$ must reach $z_*$
+under some $P_d$ with $d\le \nu-3$. Otherwise the safety
+criterion would make the reset test applicable by (9).
+Indeed $p-y+2\ge J-1$. Both points have phase 2.
+Let $r$ be defined by $H_r<\ell\le H_{r+1}$, so
+$r\ge3$ and $r+1\le \nu-3$.
+
+The point $\ell+2$ is reached from the cycle in at most
+$H_r+1+H_{r+1}-\ell$ steps by the peak at $H_{r+1}$.
+Adding the forced visit and using $R(z_*)\ge p$ gives
+\begin{equation*}
+p+\ell\le H_{\nu-3}+H_r+1+H_{r+1}.                        \tag{10}
+\end{equation*}
+Since $J-H_{\nu-3}\ge4$, $p=J+\ell$ and $H_r<\ell$,
+this implies $H_{r+1}\ge\ell+4$. We can now repeat the
+argument at $\ell+3$ to obtain $H_{r+1}\ge\ell+7$.
+
+In fact $H_4<\ell$. If $H_4\ge\ell$, then $r=3$.
+Choose $y$ from $\ell,\ell+3$ such that $H_3+1<y\le H_4$.
+This is possible by the preceding bound. The point $y+2$
+is in $I_{H_4}$ but not $q_4$, so after one block it
+remains in $I_{H_4}$. It therefore lies in $I_{H_{i+3}}$
+after $P_i$ for $1\le i\le \nu-4$. The only possible
+forced visit is at $P_{\nu-3}$. By the exit test this
+would require $L_{\nu-4}=L_{\nu-1}$, impossible by parity
+of the indices, since $L_{\nu-4}\equiv1$ and $L_{\nu-1}\equiv0$.
+
+\proofclaim{Lemma (Forced visit)}{Suppose $zP_d=z_*$ with $d\le \nu-3$, $R(z)\le t$,
+$k<\nu-1$ and $t<\ell+L_k$. Then there is an index $i>k$
+with
+\begin{equation*}
+H_i\le t+H_k,\qquad L_i\ge L_k.                           \tag{11}
+\end{equation*}}
+Since $t+H_k<\ell+H_{k+1}\le p$, $d>k$ by the
+time bound. Choose $i$ with $H_i\le t+H_k<H_{i+1}$.
+The state $(zP_k)b$ is at most $H_{i+1}+2$ by the
+exposure constraint, since it is reachable in at most
+$t+H_k+1\le H_{i+1}$ steps. If $i\le k$ this would place
+$zP_{k+1}$ in $I_{H_{k+1}}$. Reaching that state afresh
+in $H_{k+1}$ steps and appending the remaining blocks
+would visit $z_*$ in at most $H_d<p$ steps. Hence $i>k$.
+If $L_i<L_k$ the descent of $L_k-1$ steps puts
+$zP_{k+1}$ in $I_{H_i}$. This gives a route to $z_*$
+of length at most
+$H_i+H_d-H_{k+1}\le t+H_d-L_k<\ell+H_d\le p$,
+again impossible. This proves (11).
+
+Use $z=\ell+2$ and $t=H_{r+1}$ in (11). For any $k<\nu-1$
+with $L_k\ge L_r$, the hypothesis holds since
+$H_{r+1}=H_r+L_r<\ell+L_k$. Iterating (11) produces
+nondecreasing lengths at strictly increasing indices,
+ending at $\nu-1$. Thus each length at least $L_r$ is bounded above by
+$L_{\nu-1}=\ell$. This includes $L_r$ itself, so the
+smaller lengths also satisfy the bound.
+
+\subsection{Forcing a late jump}
+
+Let $y$ be the greatest multiple of three at most $H_{r+1}$.
+Then $\ell\le y\le H_{r+1}$ and $y+2$ is safe. Indeed
+the peak gives $R(y+2)\le H_r+1+H_{r+1}-y\le H_r+3$
+and $H_r+3+H_{\nu-3}<p$. By the reset test and (9)
+there is $x\in\{0,2\}$ with
+\begin{equation*}
+M_x>p+2-H_{r+1},\qquad M_x\le J-1.
+\end{equation*}
+Write $M_x\in I_{H_{j+1}}\setminus I_{H_j}$. Then
+$j+1\le \nu-1$ and $p<H_{r+1}+H_{j+1}$.
+$xP_{\nu-1}$ is reachable in
+$H_r+J-H_{r+1}$ steps by the two-block lag bound,
+starting at $xP_{r+1}\in I_{H_r}$.
+If $j\le1$ then $H_{j+1}\le H_2<\ell$, which is
+incompatible with $p<H_{r+1}+H_{j+1}$ since $H_{r+1}\le J$.
+
+Put $Y=(xP_{\nu-1})b$. The last block of $P_\nu$ gives
+$M_x=Y S^2$ with $S=a^{\ell-1}b$. The lag bound
+gives $Y\in I_{H_{\nu-2}}$. In fact $Y\in I_{H_{j+1}}$:
+otherwise the preceding route to $xP_{\nu-1}$ would need
+at least $H_{j+1}$ steps by the exposure constraint,
+but $H_r+J-H_{r+1}<p-H_{r+1}<H_{j+1}$.
+
+For $L_i<\ell$, $S$ sends $I_{H_{i+1}}$ into itself,
+since descent reaches $I_{H_i}$ before the jump.
+If $L_j=\ell$, then $Y$ must exceed $H_j+2$ because
+$L_{j-1}<\ell$ by the alternating residues. Take $k=j$.
+Otherwise $L_j<\ell$ and $YS$ is in $I_{H_{j+1}}$.
+To exit $I_{H_j}$ on the next $S$ it must descend to
+$q_j=H_{j-1}+3$. The first descent from $Y$ reached $I_{H_j}$,
+so $YS$ is either the peak
+$H_{j+1}+2$ or at most $H_j+2$. In the former case the descent to $q_j$ would require
+$H_{j+1}+2-(\ell-1)=H_{j-1}+3$, or
+$L_{j-1}+L_j=\ell$. This is impossible because the
+sum has residue 1 and $\ell$ has residue 0. In the latter
+case $YS\ge H_{j-1}+3+\ell-1$ and $YS\le H_j+2$,
+so $L_{j-1}\ge\ell$ and hence $L_{j-1}=\ell$.
+Take $k=j-1$. Again $Y>H_k+2$ by invariance of
+$I_{H_k}$ under $S$, since $L_{k-1}<\ell$.
+
+In this last case $p\le H_{r+1}+H_{k+1}$ is also necessary.
+If not, apply (11) at $k$ with $t=H_{r+1}$ and
+$z=\ell+2$. This application requires $H_{r+1}<2\ell$,
+which follows from $H_r<\ell$ and $L_r\le\ell$.
+The resulting $i>k$ has $L_i=\ell$, so $i\ne k+1$
+because $L_{k+1}<\ell$. If $i=\nu-1$, the bound
+$J\le H_{r+1}+H_k$ gives $p=J+\ell\le H_{r+1}+H_{k+1}$,
+contrary to the supposition.
+Otherwise
+$H_{k+2}\le H_i\le J-\ell=p-2\ell$ because the
+block at $i$ has length $\ell$ and ends no later than
+$J$. This contradicts $H_{k+2}>p-H_{r+1}$ and
+$H_{r+1}<2\ell$. In either case we have found $k<\nu-1$ with
+$L_k=\ell$, $p\le H_{r+1}+H_{k+1}$ and
+$(xP_{\nu-1})b>H_k+2$.
+
+Finally, if $L_r=\ell$, the next index $j>r$ with
+$L_j=\ell$ satisfies $H_j<H_{r+1}+H_r$. To see this
+use the forced visit from $\ell+3+2$ and its peak route
+of length $t=H_r+1+H_{r+1}-(\ell+3)=2H_r-2$.
+Then $t<2\ell$ and $t<H_{r+1}$. Applying (11) at $r$
+gives a later index of length $\ell$ at height at most
+$t+H_r$. The first such index is no higher.
+
+By the lag bound $xP_{r+1}$ is reachable in at most
+$H_r$ letters. Extending a route to $xP_i$ to one for
+$xP_j$ costs at most $H_j-H_i$ for $j\ge i$.
+The late jump requires
+\begin{equation*}
+R(xP_{\nu-1})\ge H_k\ge H_{\nu-1}-H_{r+1}.
+\end{equation*}
+The first inequality holds because an earlier route followed
+by $b$ would exceed the peak bound at $H_k$.
+The second inequality follows from $L_k=\ell$ and
+$p\le H_{r+1}+H_{k+1}$. We have $k\ge r$, since any earlier
+block is shorter than $\ell$.
+
+\noindent\textbf{Case 1 ($L_r\ne\ell$).}\enspace Let $j$ be the first index after $r$ with
+$L_j=\ell$. Then $j\le k$ and
+$R(xP_j)\le T=H_r+H_j-H_{r+1}$. Put $z=(xP_j)b$.
+If $z$ is on the cycle, so is $xP_{j+1}$. Otherwise
+$z\in I_{H_{i+1}}\setminus I_{H_i}$ for some $i<j$ by the
+lag inequality. We have $H_i\le T$, since otherwise the
+route to $xP_j$ followed by $b$ would violate the exposure
+bound at $H_i$. Also $L_i<\ell$, by the choice of $j$ and
+the block-length bound proved above.
+The descent by $\ell-1$ steps therefore puts $xP_{j+1}$ in
+$I_{H_i}$, so $R(xP_{j+1})\le T$. Extending the route gives
+\begin{equation*}
+\begin{aligned}
+R(xP_{\nu-1}) &\le T+H_{\nu-1}-H_{j+1} \\
+ & = H_{\nu-1}-H_{r+1}+H_r-\ell \\
+ & < H_{\nu-1}-H_{r+1} \le H_k.
+\end{aligned}
+\end{equation*}
+
+\noindent\textbf{Case 2 ($L_r=\ell$).}\enspace The lag inequality puts $xP_{r+1}$ on the
+cycle since $(xP_r)b\le H_{r-1}+2$ and $H_{r-1}<\ell$. Let $j>r$ be the next index with $L_j=\ell$, which
+exists since $L_{\nu-1}=\ell$. The preceding forced-visit argument gives
+$H_j<H_{r+1}+H_r$. Thus $R(xP_j)<H_r$. If $j=\nu-1$ this
+contradicts $R(xP_{\nu-1})\ge H_k\ge H_r$. Otherwise the next
+$b$ cannot take this point above $H_r+2$. The descent of
+$\ell-1$ steps puts $xP_{j+1}$ on the cycle. Now
+$R(xP_{\nu-1})\le H_{\nu-1}-H_{j+1}<H_k$, the final contradiction.
+
+\section*{References}
+\small
+
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\raggedright
+\item B. Steinberg, \href{https://arxiv.org/abs/1005.1835}{The \v{C}ern\'{y} conjecture for one-cluster automata
+   with prime length cycle},
+   Theoretical Computer Science 412 (2011), 5487--5491, Theorem 8.
+\item A. Kisielewicz and M. Szyku{\l}a, \href{https://arxiv.org/abs/1404.3311}{Generating Synchronizing
+   Automata with Large Reset Lengths},
+   arXiv:1404.3311, 2014, Theorem 4 and the discussion of the prime case.
+\item Y. Zhu, \href{https://arxiv.org/abs/2607.19675}{The \v{C}ern\'{y} Conjecture for One-Cluster Automata via
+   Annular Spectral Descent},
+   arXiv:2607.19675, 2026, Theorem 2.4 and Section 10.
+\item M. D\.{z}yga, R. Ferens, V. V. Gusev and M. Szyku{\l}a,
+   \href{https://doi.org/10.4230/LIPIcs.MFCS.2017.40}{Attainable Values of Reset Thresholds},
+   MFCS 2017, article 40, p. 40:3.
+\item J. \v{C}ern\'{y}, \href{https://dml.cz/handle/10338.dmlcz/126647}{Pozn\'{a}mka k homog\'{e}nnym experimentom s kone\v{c}n\'{y}mi automatmi}, Matematicko-fyzik\'alny \v{c}asopis 14 (1964), 208--216.
+\item M. V. Volkov, \href{https://journals.rcsi.science/0042-1316/article/view/133711}{Synchronization of finite automata}, Russian Mathematical Surveys 77 (2022), 819--891.
+\item L. de Moura and S. Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 Theorem Prover and Programming Language}, CADE-28, 2021.
+\end{enumerate}
+\end{document}

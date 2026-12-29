@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite this repository when using the verification artifacts and the manuscript when citing the results."
+title: "Sharp reset thresholds for binary automata with a three-cycle one-cluster letter"
+type: software
+authors:
+  - family-names: Collins
+    given-names: Jackson
+  - family-names: Hendrick
+    given-names: Mohan
+license: MIT
+abstract: "Lean 4.19.0 proofs, Python certificate checks and the accompanying manuscript on sharp reset thresholds and sink sizes."
+keywords:
+  - synchronizing automata
+  - reset threshold
+  - one-cluster automata
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Sharp reset thresholds for binary automata with a three-cycle one-cluster letter"
+  authors:
+    - family-names: Collins
+      given-names: Jackson
+    - family-names: Hendrick
+      given-names: Mohan
+  year: 2026
+  notes: "Manuscript, 29 pages."
